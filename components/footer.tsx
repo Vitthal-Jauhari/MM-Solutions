@@ -1,51 +1,13 @@
 "use client"
 
-import type React from "react"
-
-import { useState } from "react"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import SuccessAnimation from "@/components/success-animation"
+import Turnstile from "@/components/turnstile"
+import { useEnquiryForm } from "@/hooks/use-enquiry-form"
 
 export default function Footer() {
-  const [footerForm, setFooterForm] = useState({
-    name: "",
-    email: "",
-    phone: "",
-    captcha: "",
-  })
-  const [isSubmitting, setIsSubmitting] = useState(false)
-  const [isSuccess, setIsSuccess] = useState(false)
-
-  const handleFooterSubmit = (e: React.FormEvent) => {
-    e.preventDefault()
-    setIsSubmitting(true)
-
-    // Simulate API call with timeout
-    setTimeout(() => {
-      console.log("Footer form submitted:", footerForm)
-      setIsSubmitting(false)
-      setIsSuccess(true)
-
-      // Reset form after 5 seconds
-      setTimeout(() => {
-        setIsSuccess(false)
-        setFooterForm({
-          name: "",
-          email: "",
-          phone: "",
-          captcha: "",
-        })
-      }, 5000)
-    }, 1000)
-  }
-
-  const handleFooterChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    setFooterForm({
-      ...footerForm,
-      [e.target.name]: e.target.value,
-    })
-  }
+  const { handleSubmit, isSubmitting, isSuccess, error, captchaKey } = useEnquiryForm("footer")
 
   return (
     <footer className="bg-gray-900 text-white">
@@ -63,13 +25,11 @@ export default function Footer() {
               <SuccessAnimation message="Your enquiry has been submitted successfully!" />
             </div>
           ) : (
-            <form onSubmit={handleFooterSubmit} className="flex flex-wrap gap-4 justify-center items-end">
+            <form onSubmit={handleSubmit} className="flex flex-wrap gap-4 justify-center items-end">
               <Input
                 type="text"
                 name="name"
                 placeholder="Name"
-                value={footerForm.name}
-                onChange={handleFooterChange}
                 className="bg-white text-gray-800 max-w-xs"
                 required
                 disabled={isSubmitting}
@@ -78,8 +38,6 @@ export default function Footer() {
                 type="email"
                 name="email"
                 placeholder="Email Here"
-                value={footerForm.email}
-                onChange={handleFooterChange}
                 className="bg-white text-gray-800 max-w-xs"
                 required
                 disabled={isSubmitting}
@@ -88,23 +46,11 @@ export default function Footer() {
                 type="tel"
                 name="phone"
                 placeholder="Phone"
-                value={footerForm.phone}
-                onChange={handleFooterChange}
                 className="bg-white text-gray-800 max-w-xs"
                 required
                 disabled={isSubmitting}
               />
-              <Input
-                type="text"
-                name="captcha"
-                placeholder="Enter Captcha"
-                value={footerForm.captcha}
-                onChange={handleFooterChange}
-                className="bg-white text-gray-800 max-w-xs"
-                required
-                disabled={isSubmitting}
-              />
-              <div className="bg-yellow-400 px-4 py-2 rounded text-gray-800 font-bold">7b6</div>
+              <Turnstile key={captchaKey} />
               <Button
                 type="submit"
                 className="bg-gradient-to-r from-purple-600 to-purple-700 hover:from-purple-700 hover:to-purple-800 px-8 transition-all duration-300"
@@ -138,6 +84,11 @@ export default function Footer() {
                   "Submit Now →"
                 )}
               </Button>
+              {error && (
+                <p role="alert" className="w-full text-center text-sm font-medium text-yellow-300">
+                  {error}
+                </p>
+              )}
             </form>
           )}
         </div>

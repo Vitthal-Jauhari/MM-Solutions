@@ -1,11 +1,8 @@
 import type { Metadata } from "next"
 import { Phone, Mail, MapPin, Clock } from "lucide-react"
-import { Button } from "@/components/ui/button"
-import { Input } from "@/components/ui/input"
-import { Textarea } from "@/components/ui/textarea"
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
 import Header from "@/components/header"
 import Footer from "@/components/footer"
+import ContactPageForm from "@/components/contact-page-form"
 
 export const metadata: Metadata = {
   title: "Contact Us - MM Solutions",
@@ -39,65 +36,7 @@ export default function ContactPage() {
                 <p className="text-gray-500 text-sm">We will catch you as early as we receive the message</p>
               </div>
 
-              <form className="space-y-6">
-                <div className="grid md:grid-cols-2 gap-6">
-                  <Input
-                    type="text"
-                    placeholder="Enter your name *"
-                    className="border-gray-300 focus:border-[#033097] focus:ring-[#033097]"
-                    required
-                  />
-                  <Input
-                    type="email"
-                    placeholder="Enter your email *"
-                    className="border-gray-300 focus:border-[#033097] focus:ring-[#033097]"
-                    required
-                  />
-                </div>
-
-                <Input
-                  type="tel"
-                  placeholder="Enter your phone *"
-                  className="border-gray-300 focus:border-[#033097] focus:ring-[#033097]"
-                  required
-                />
-
-                <Select>
-                  <SelectTrigger className="border-gray-300 focus:border-[#033097] focus:ring-[#033097]">
-                    <SelectValue placeholder="Select Service" />
-                  </SelectTrigger>
-                  <SelectContent>
-                    <SelectItem value="iso-9001">ISO 9001 Certification</SelectItem>
-                    <SelectItem value="iso-14001">ISO 14001 Certification</SelectItem>
-                    <SelectItem value="iso-22000">ISO 22000 Certification</SelectItem>
-                    <SelectItem value="iso-27001">ISO 27001 Certification</SelectItem>
-                    <SelectItem value="iso-45001">ISO 45001 Certification</SelectItem>
-                    <SelectItem value="other">Other Services</SelectItem>
-                  </SelectContent>
-                </Select>
-
-                <Textarea
-                  placeholder="Message *"
-                  className="border-gray-300 focus:border-[#033097] focus:ring-[#033097] min-h-[150px]"
-                  required
-                />
-
-                <div className="flex items-center space-x-2">
-                  <input type="checkbox" id="recaptcha" className="w-4 h-4 text-[#033097]" required />
-                  <label htmlFor="recaptcha" className="text-sm text-gray-600">
-                    I'm not a robot
-                  </label>
-                </div>
-
-                <div className="text-xs text-gray-500">reCAPTCHA Privacy - Terms</div>
-
-                <Button
-                  type="submit"
-                  className="bg-gradient-to-r from-[#033097] to-blue-600 hover:from-blue-800 hover:to-blue-700 text-white px-8 py-3 rounded-full transition-all duration-300 shadow-lg hover:shadow-xl"
-                >
-                  Submit
-                </Button>
-              </form>
+              <ContactPageForm />
             </div>
 
             {/* Contact Information */}
