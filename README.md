@@ -53,3 +53,11 @@ pnpm dev
 pnpm build
 pnpm start
 ```
+
+## Enquiry Backend
+
+All forms post to `/api/enquiry`, which checks the captcha, validates the fields and saves to Supabase.
+
+1. Run the SQL in `supabase/migrations/` in the Supabase SQL Editor.
+2. Create a Cloudflare Turnstile widget for the site's domains.
+3. Copy `.env.example` to `.env.local` and fill it in. Add the same variables in Vercel, then redeploy.

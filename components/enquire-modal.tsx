@@ -1,14 +1,13 @@
 "use client"
 
-import type React from "react"
-
-import { useState } from "react"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Textarea } from "@/components/ui/textarea"
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog"
 import { X } from "lucide-react"
 import SuccessAnimation from "@/components/success-animation"
+import Turnstile from "@/components/turnstile"
+import { useEnquiryForm } from "@/hooks/use-enquiry-form"
 
 interface EnquireModalProps {
   isOpen: boolean
@@ -16,50 +15,10 @@ interface EnquireModalProps {
 }
 
 export default function EnquireModal({ isOpen, onClose }: EnquireModalProps) {
-  const [formData, setFormData] = useState({
-    name: "",
-    email: "",
-    phone: "",
-    company: "",
-    message: "",
+  const { handleSubmit, isSubmitting, isSuccess, error, captchaKey } = useEnquiryForm("popup", {
+    successMs: 3000,
+    onDone: onClose,
   })
-  const [isSubmitting, setIsSubmitting] = useState(false)
-  const [isSuccess, setIsSuccess] = useState(false)
-
-  const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault()
-    setIsSubmitting(true)
-
-    // Simulate API call with timeout
-    setTimeout(() => {
-      console.log("Enquiry form submitted:", formData)
-      setIsSubmitting(false)
-      setIsSuccess(true)
-
-      // Reset form
-      setFormData({
-        name: "",
-        email: "",
-        phone: "",
-        company: "",
-        message: "",
-      })
-
-      // Auto close modal after showing success for a few seconds
-      setTimeout(() => {
-        onClose()
-        // Reset success state after modal is closed
-        setTimeout(() => setIsSuccess(false), 300)
-      }, 3000)
-    }, 1000)
-  }
-
-  const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
-    setFormData({
-      ...formData,
-      [e.target.name]: e.target.value,
-    })
-  }
 
   return (
     <Dialog open={isOpen} onOpenChange={onClose}>
@@ -95,8 +54,6 @@ export default function EnquireModal({ isOpen, onClose }: EnquireModalProps) {
                 type="text"
                 name="name"
                 placeholder="Your Name *"
-                value={formData.name}
-                onChange={handleChange}
                 required
                 className="border-gray-300 focus:border-[#033097] focus:ring-[#033097]"
                 disabled={isSubmitting}
@@ -106,8 +63,6 @@ export default function EnquireModal({ isOpen, onClose }: EnquireModalProps) {
                 type="email"
                 name="email"
                 placeholder="Your Email *"
-                value={formData.email}
-                onChange={handleChange}
                 required
                 className="border-gray-300 focus:border-[#033097] focus:ring-[#033097]"
                 disabled={isSubmitting}
@@ -117,8 +72,6 @@ export default function EnquireModal({ isOpen, onClose }: EnquireModalProps) {
                 type="tel"
                 name="phone"
                 placeholder="Your Phone Number *"
-                value={formData.phone}
-                onChange={handleChange}
                 required
                 className="border-gray-300 focus:border-[#033097] focus:ring-[#033097]"
                 disabled={isSubmitting}
@@ -128,8 +81,6 @@ export default function EnquireModal({ isOpen, onClose }: EnquireModalProps) {
                 type="text"
                 name="company"
                 placeholder="Company Name"
-                value={formData.company}
-                onChange={handleChange}
                 className="border-gray-300 focus:border-[#033097] focus:ring-[#033097]"
                 disabled={isSubmitting}
               />
@@ -137,25 +88,18 @@ export default function EnquireModal({ isOpen, onClose }: EnquireModalProps) {
               <Textarea
                 name="message"
                 placeholder="Your Message *"
-                value={formData.message}
-                onChange={handleChange}
                 required
                 className="border-gray-300 focus:border-[#033097] focus:ring-[#033097] min-h-[100px]"
                 disabled={isSubmitting}
               />
 
-              <div className="flex items-center space-x-2">
-                <input
-                  type="checkbox"
-                  id="modal-recaptcha"
-                  className="w-4 h-4 text-[#033097]"
-                  required
-                  disabled={isSubmitting}
-                />
-                <label htmlFor="modal-recaptcha" className="text-sm text-gray-600">
-                  I'm not a robot
-                </label>
-              </div>
+              <Turnstile key={captchaKey} />
+
+              {error && (
+                <p role="alert" className="text-sm text-red-600">
+                  {error}
+                </p>
+              )}
 
               <div className="flex gap-3 pt-4">
                 <Button

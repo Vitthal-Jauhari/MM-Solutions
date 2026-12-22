@@ -1,14 +1,13 @@
 "use client"
 
-import type React from "react"
-
-import { useState, useEffect } from "react"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Textarea } from "@/components/ui/textarea"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
 import SuccessAnimation from "@/components/success-animation"
+import Turnstile from "@/components/turnstile"
+import { useEnquiryForm } from "@/hooks/use-enquiry-form"
 
 interface ContactFormProps {
   variant?: "default" | "sidebar"
@@ -23,82 +22,7 @@ export default function ContactForm({
   isHomepage = false,
   hideDropdown = false,
 }: ContactFormProps) {
-  const [formData, setFormData] = useState({
-    name: "",
-    email: "",
-    phone: "",
-    message: "",
-    address: "",
-    isoCertification: "",
-    selectedCertification: "",
-  })
-
-  const [captchaCode, setCaptchaCode] = useState("")
-  const [inputCaptcha, setInputCaptcha] = useState("")
-  const [isSubmitting, setIsSubmitting] = useState(false)
-  const [isSuccess, setIsSuccess] = useState(false)
-
-  useEffect(() => {
-    generateCaptcha()
-  }, [])
-
-  const generateCaptcha = () => {
-    const newCaptcha = Math.random().toString(36).substring(2, 8).toUpperCase()
-    setCaptchaCode(newCaptcha)
-  }
-
-  const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault()
-    if (inputCaptcha !== captchaCode) {
-      alert("Captcha code is incorrect. Please try again.")
-      generateCaptcha()
-      setInputCaptcha("")
-      return
-    }
-
-    setIsSubmitting(true)
-
-    // Simulate API call with timeout
-    setTimeout(() => {
-      console.log("Form submitted:", formData)
-      setIsSubmitting(false)
-      setIsSuccess(true)
-
-      // Reset form after 5 seconds
-      setTimeout(() => {
-        setIsSuccess(false)
-        setFormData({
-          name: "",
-          email: "",
-          phone: "",
-          message: "",
-          address: "",
-          isoCertification: "",
-          selectedCertification: "",
-        })
-        setInputCaptcha("")
-        generateCaptcha()
-      }, 5000)
-    }, 1000)
-  }
-
-  const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
-    setFormData({
-      ...formData,
-      [e.target.name]: e.target.value,
-    })
-  }
-
-  const handleCaptchaChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    setInputCaptcha(e.target.value)
-  }
-
-  const handleSelectChange = (value: string) => {
-    setFormData({
-      ...formData,
-      selectedCertification: value,
-    })
-  }
+  const { handleSubmit, isSubmitting, isSuccess, error, captchaKey } = useEnquiryForm("home")
 
   // Dynamic form title based on certification type
   const getFormTitle = () => {
@@ -151,8 +75,6 @@ export default function ContactForm({
               type="text"
               name="name"
               placeholder="Enter Your Name *"
-              value={formData.name}
-              onChange={handleChange}
               required
               className="border-gray-300 focus:border-[#033097] focus:ring-[#033097]"
               disabled={isSubmitting}
@@ -162,8 +84,6 @@ export default function ContactForm({
               type="email"
               name="email"
               placeholder="Enter Your Email *"
-              value={formData.email}
-              onChange={handleChange}
               required
               className="border-gray-300 focus:border-[#033097] focus:ring-[#033097]"
               disabled={isSubmitting}
@@ -173,16 +93,16 @@ export default function ContactForm({
               type="tel"
               name="phone"
               placeholder="Enter Your Phone No *"
-              value={formData.phone}
-              onChange={handleChange}
               required
               className="border-gray-300 focus:border-[#033097] focus:ring-[#033097]"
               disabled={isSubmitting}
             />
 
+            {certificationType && <input type="hidden" name="certification" value={certificationType} />}
+
             {/* Show certification dropdown when appropriate */}
             {shouldShowDropdown && (
-              <Select onValueChange={handleSelectChange} disabled={isSubmitting}>
+              <Select name="certification" required disabled={isSubmitting}>
                 <SelectTrigger className="border-gray-300 focus:border-[#033097] focus:ring-[#033097]">
                   <SelectValue placeholder="Select Certification Type *" />
                 </SelectTrigger>
@@ -199,40 +119,18 @@ export default function ContactForm({
             <Textarea
               name="message"
               placeholder="Message For Us *"
-              value={formData.message}
-              onChange={handleChange}
               required
               className="border-gray-300 focus:border-[#033097] focus:ring-[#033097] min-h-[100px]"
               disabled={isSubmitting}
             />
 
-            <div className="flex items-center gap-4">
-              <div className="flex items-center space-x-2">
-                <input
-                  type="checkbox"
-                  id="recaptcha"
-                  className="w-4 h-4 text-[#033097]"
-                  required
-                  disabled={isSubmitting}
-                />
-                <label htmlFor="recaptcha" className="text-sm text-gray-600">
-                  I'm not a robot
-                </label>
-              </div>
+            <Turnstile key={captchaKey} />
 
-              <div className="flex items-center space-x-2">
-                <Input
-                  type="text"
-                  placeholder="Enter Captcha"
-                  value={inputCaptcha}
-                  onChange={handleCaptchaChange}
-                  className="border-gray-300 focus:border-[#033097] focus:ring-[#033097] w-32"
-                  required
-                  disabled={isSubmitting}
-                />
-                <div className="bg-yellow-400 px-4 py-2 rounded text-gray-800 font-bold">{captchaCode}</div>
-              </div>
-            </div>
+            {error && (
+              <p role="alert" className="text-sm text-red-600">
+                {error}
+              </p>
+            )}
 
             <Button
               type="submit"
