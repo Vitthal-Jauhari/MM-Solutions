@@ -30,7 +30,7 @@ export default function EnquirePage() {
         <div className="container mx-auto px-4">
           <div className="grid lg:grid-cols-2 gap-12">
             {/* Enquiry Form */}
-            <div className="bg-white rounded-lg shadow-lg p-8">
+            <div className="min-w-0 bg-white rounded-lg shadow-lg p-5 sm:p-8">
               <div className="mb-8">
                 <h2 className="text-2xl font-bold text-[#033097] mb-2">Request a Quote</h2>
                 <p className="text-gray-600">
@@ -44,7 +44,7 @@ export default function EnquirePage() {
 
             {/* Benefits and Information */}
             <div className="space-y-8">
-              <div className="bg-white rounded-lg shadow-lg p-8">
+              <div className="bg-white rounded-lg shadow-lg p-5 sm:p-8">
                 <h2 className="text-2xl font-bold text-[#033097] mb-6">Why Choose MM Solutions?</h2>
 
                 <div className="space-y-4">
@@ -101,7 +101,7 @@ export default function EnquirePage() {
                 </div>
               </div>
 
-              <div className="bg-gradient-to-r from-[#033097] to-blue-600 rounded-lg shadow-lg p-8 text-white">
+              <div className="bg-gradient-to-r from-[#033097] to-blue-600 rounded-lg shadow-lg p-5 sm:p-8 text-white">
                 <h2 className="text-2xl font-bold mb-4">Get a Fast Response</h2>
                 <p className="mb-6">
                   Our team typically responds to all enquiries within 24 hours. For urgent matters, please call us
@@ -109,7 +109,9 @@ export default function EnquirePage() {
                 </p>
                 <div className="flex items-center space-x-2">
                   <Phone className="h-5 w-5" />
-                  <span className="font-semibold">+91 8506070721</span>
+                  <a href="tel:+918506070721" className="font-semibold hover:underline">
+                    +91 8506070721
+                  </a>
                 </div>
               </div>
             </div>

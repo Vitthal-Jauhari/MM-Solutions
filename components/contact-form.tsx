@@ -7,6 +7,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
 import SuccessAnimation from "@/components/success-animation"
 import Turnstile from "@/components/turnstile"
+import FormError from "@/components/form-error"
 import { useEnquiryForm } from "@/hooks/use-enquiry-form"
 
 interface ContactFormProps {
@@ -32,11 +33,16 @@ export default function ContactForm({
     return "Need ISO Certification?"
   }
 
-  const getFormSubtitle = () => {
+  const renderFormSubtitle = () => {
+    const phoneLink = (
+      <a href="tel:+918506070721" className="underline hover:text-white">
+        +91 8506070721
+      </a>
+    )
     if (certificationType) {
-      return `Fill Below Details For ${certificationType} Certification or Call +91 8506070721`
+      return <>Fill Below Details For {certificationType} Certification or Call {phoneLink}</>
     }
-    return "Fill Below Details For Call Back or Call +91 8506070721"
+    return <>Fill Below Details For Call Back or Call {phoneLink}</>
   }
 
   const certificationOptions = [
@@ -60,13 +66,13 @@ export default function ContactForm({
   const shouldShowDropdown = !certificationType && !hideDropdown
 
   return (
-    <Card className="border-2 border-gray-200 shadow-xl bg-white">
-      <CardHeader className="bg-gradient-to-r from-[#033097] to-blue-600 text-white">
+    <Card className="min-w-0 overflow-hidden border-2 border-gray-200 shadow-xl bg-white">
+      <CardHeader className="bg-gradient-to-r from-[#033097] to-blue-600 p-4 sm:p-6 text-white">
         <CardTitle className="text-xl font-bold text-white">{getFormTitle()}</CardTitle>
-        <p className="text-sm text-blue-100">{getFormSubtitle()}</p>
+        <p className="text-sm text-blue-100">{renderFormSubtitle()}</p>
       </CardHeader>
 
-      <CardContent className="p-6 space-y-4">
+      <CardContent className="p-4 sm:p-6 space-y-4">
         {isSuccess ? (
           <SuccessAnimation message="Your form has been submitted successfully!" />
         ) : (
@@ -126,11 +132,7 @@ export default function ContactForm({
 
             <Turnstile key={captchaKey} />
 
-            {error && (
-              <p role="alert" className="text-sm text-red-600">
-                {error}
-              </p>
-            )}
+            <FormError message={error} />
 
             <Button
               type="submit"

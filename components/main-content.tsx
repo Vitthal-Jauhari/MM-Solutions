@@ -1,3 +1,4 @@
+import Link from "next/link"
 import ContactForm from "@/components/contact-form"
 import { Button } from "@/components/ui/button"
 
@@ -6,7 +7,7 @@ export default function MainContent() {
     <section className="py-16 bg-gray-50">
       <div className="container mx-auto px-4">
         <div className="grid lg:grid-cols-2 gap-12">
-          <div className="space-y-6">
+          <div className="min-w-0 space-y-6">
             <h2 className="text-3xl font-bold text-[#033097] mb-6">ISO Certification</h2>
 
             <div className="prose prose-gray max-w-none">
@@ -23,8 +24,11 @@ export default function MainContent() {
               </p>
             </div>
 
-            <Button className="bg-gradient-to-r from-[#033097] to-blue-600 hover:from-blue-800 hover:to-blue-700 text-white px-8 py-3 rounded-full transition-all duration-300 shadow-lg hover:shadow-xl">
-              Contact Now →
+            <Button
+              asChild
+              className="bg-gradient-to-r from-[#033097] to-blue-600 hover:from-blue-800 hover:to-blue-700 text-white px-8 py-3 rounded-full transition-all duration-300 shadow-lg hover:shadow-xl"
+            >
+              <Link href="/contact">Contact Now →</Link>
             </Button>
 
             <div className="mt-12">
@@ -37,7 +41,7 @@ export default function MainContent() {
             </div>
           </div>
 
-          <div className="lg:pl-8">
+          <div className="min-w-0 lg:pl-8">
             <ContactForm isHomepage={true} />
           </div>
         </div>

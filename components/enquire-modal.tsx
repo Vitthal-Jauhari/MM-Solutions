@@ -7,6 +7,7 @@ import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/u
 import { X } from "lucide-react"
 import SuccessAnimation from "@/components/success-animation"
 import Turnstile from "@/components/turnstile"
+import FormError from "@/components/form-error"
 import { useEnquiryForm } from "@/hooks/use-enquiry-form"
 
 interface EnquireModalProps {
@@ -22,8 +23,8 @@ export default function EnquireModal({ isOpen, onClose }: EnquireModalProps) {
 
   return (
     <Dialog open={isOpen} onOpenChange={onClose}>
-      <DialogContent className="sm:max-w-[500px] p-0 overflow-hidden" showCloseButton={false}>
-        <div className="bg-gradient-to-r from-[#033097] to-blue-600 text-white p-6">
+      <DialogContent className="sm:max-w-[500px] max-h-[90dvh] gap-0 overflow-y-auto p-0" showCloseButton={false}>
+        <div className="bg-gradient-to-r from-[#033097] to-blue-600 text-white p-4 sm:p-6">
           <DialogHeader>
             <div className="flex items-center justify-between">
               <DialogTitle className="text-xl font-bold text-white">
@@ -31,12 +32,12 @@ export default function EnquireModal({ isOpen, onClose }: EnquireModalProps) {
               </DialogTitle>
               <Button
                 variant="ghost"
-                size="sm"
+                size="icon"
                 onClick={onClose}
                 aria-label="Close quick enquiry"
-                className="text-white hover:bg-white/20 h-8 w-8 p-0"
+                className="text-white hover:bg-white/20 h-10 w-10"
               >
-                <X className="h-4 w-4" />
+                <X className="h-5 w-5" />
               </Button>
             </div>
             <p className="text-blue-100 text-sm">
@@ -45,7 +46,7 @@ export default function EnquireModal({ isOpen, onClose }: EnquireModalProps) {
           </DialogHeader>
         </div>
 
-        <div className="p-6">
+        <div className="p-4 sm:p-6">
           {isSuccess ? (
             <SuccessAnimation message="Your enquiry has been submitted successfully!" />
           ) : (
@@ -95,11 +96,7 @@ export default function EnquireModal({ isOpen, onClose }: EnquireModalProps) {
 
               <Turnstile key={captchaKey} />
 
-              {error && (
-                <p role="alert" className="text-sm text-red-600">
-                  {error}
-                </p>
-              )}
+              <FormError message={error} />
 
               <div className="flex gap-3 pt-4">
                 <Button

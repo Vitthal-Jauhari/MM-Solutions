@@ -2,6 +2,7 @@ import Link from "next/link"
 import { ArrowRight, Globe, Mail, MapPin, Phone } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { Separator } from "@/components/ui/separator"
+import { WHATSAPP_URL, WhatsAppIcon } from "@/components/whatsapp-button"
 
 const certifications = [
   { label: "ISO 9001:2015", href: "/iso-certificates/iso-9001" },
@@ -90,6 +91,15 @@ export default function Footer() {
             <div className="mt-6">
               <p className="mb-3 text-xs font-semibold uppercase tracking-[0.14em] text-slate-400">Connect with us</p>
               <div className="flex gap-3">
+                <a
+                  href={WHATSAPP_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="Chat with MM Solutions on WhatsApp"
+                  className="inline-flex size-11 items-center justify-center rounded-full bg-[#25D366] text-white transition-colors hover:bg-[#1ebe57] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#25D366] focus-visible:ring-offset-2 focus-visible:ring-offset-[#0d1d31]"
+                >
+                  <WhatsAppIcon className="size-5" />
+                </a>
                 <a
                   href="tel:+918506070721"
                   aria-label="Call MM Solutions"
@@ -220,9 +230,15 @@ export default function Footer() {
 
         <Separator className="bg-white/10" />
 
-        <div className="mx-auto flex max-w-screen-2xl flex-col gap-3 px-5 py-5 text-sm text-slate-400 sm:flex-row sm:items-center sm:justify-between sm:px-8">
+        <div className="mx-auto flex max-w-screen-2xl flex-col gap-3 px-5 pt-5 pb-24 text-sm text-slate-400 sm:flex-row sm:items-center sm:justify-between sm:px-8">
           <p>© {new Date().getFullYear()} MM Solutions. All rights reserved.</p>
           <nav aria-label="Footer legal links" className="flex flex-wrap items-center gap-x-6 gap-y-2">
+            <Link href="/privacy-policy" className="transition-colors hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-400">
+              Privacy Policy
+            </Link>
+            <Link href="/disclaimer" className="transition-colors hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-400">
+              Disclaimer
+            </Link>
             <Link href="/about/policy" className="transition-colors hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-400">
               Company Policy
             </Link>

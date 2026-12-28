@@ -6,6 +6,7 @@ import { Textarea } from "@/components/ui/textarea"
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
 import SuccessAnimation from "@/components/success-animation"
 import Turnstile from "@/components/turnstile"
+import FormError from "@/components/form-error"
 import { useEnquiryForm } from "@/hooks/use-enquiry-form"
 
 export default function EnquirePageForm() {
@@ -106,11 +107,7 @@ export default function EnquirePageForm() {
 
       <Turnstile key={captchaKey} />
 
-      {error && (
-        <p role="alert" className="text-sm text-red-600">
-          {error}
-        </p>
-      )}
+      <FormError message={error} />
 
       <Button
         type="submit"

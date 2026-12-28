@@ -9,6 +9,15 @@ const nextConfig = {
   images: {
     unoptimized: true,
   },
+  async redirects() {
+    return [
+      {
+        source: "/about/why-ecl",
+        destination: "/about/why-mm-solutions",
+        permanent: true,
+      },
+    ]
+  },
 }
 
 export default nextConfig

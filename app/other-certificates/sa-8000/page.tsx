@@ -13,6 +13,7 @@ export default function SA8000Page() {
       breadcrumb="SA 8000 Certification"
       pageId="WP706"
       lastUpdated="07 Jun, 2025, 11:45AM"
+      certificationType="SA 8000"
     >
       <div className="space-y-6">
         <h3 className="text-2xl font-bold text-[#033097]">SA 8000 Social Accountability Certification</h3>

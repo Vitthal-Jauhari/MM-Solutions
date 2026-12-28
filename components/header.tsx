@@ -16,14 +16,14 @@ export default function Header() {
       <header className="bg-white shadow-sm border-b sticky top-0 z-50">
         <div className="container mx-auto px-4 py-4">
           <div className="flex items-center justify-between">
-            <div className="flex items-center space-x-2">
-              <Link href="/" className="text-2xl font-bold">
+            <div className="flex items-center space-x-2 shrink-0">
+              <Link href="/" className="text-2xl font-bold leading-tight">
                 <span className="text-[#033097]">MM</span>
                 <div className="text-sm text-[#033097] font-normal">Solutions</div>
               </Link>
             </div>
 
-            <nav className="hidden md:flex items-center space-x-8">
+            <nav className="hidden lg:flex items-center space-x-6 xl:space-x-8 whitespace-nowrap">
               <Link href="/" className="text-gray-700 hover:text-[#033097] font-medium">
                 HOME
               </Link>
@@ -53,7 +53,10 @@ export default function Header() {
                     </Link>
                   </DropdownMenuItem>
                   <DropdownMenuItem className="p-0">
-                    <Link href="/about/why-ecl" className="w-full h-full px-2 py-1.5 block hover:bg-gray-50">
+                    <Link
+                      href="/about/why-mm-solutions"
+                      className="w-full h-full px-2 py-1.5 block hover:bg-gray-50"
+                    >
                       Why MM Solutions
                     </Link>
                   </DropdownMenuItem>
@@ -220,10 +223,10 @@ export default function Header() {
               </Link>
             </nav>
 
-            <div className="flex items-center space-x-4">
+            <div className="flex items-center gap-2 sm:gap-4 shrink-0">
               <Button
                 onClick={() => setIsEnquireModalOpen(true)}
-                className="bg-gradient-to-r from-[#033097] to-blue-600 hover:from-blue-800 hover:to-blue-700 text-white px-6 py-2 rounded-full"
+                className="bg-gradient-to-r from-[#033097] to-blue-600 hover:from-blue-800 hover:to-blue-700 text-white px-4 sm:px-6 py-2 text-sm sm:text-base rounded-full"
               >
                 Enquire Now
               </Button>

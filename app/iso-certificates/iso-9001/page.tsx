@@ -14,6 +14,7 @@ export default function ISO9001Page() {
       breadcrumb="ISO 9001 Certification"
       pageId="WP701"
       lastUpdated="07 Jun, 2025, 10:30AM"
+      certificationType="ISO 9001"
     >
       <div className="space-y-6">
         <h3 className="text-2xl font-bold text-[#033097]">Overview</h3>
@@ -40,9 +41,8 @@ export default function ISO9001Page() {
         </p>
 
         <p className="text-gray-600 leading-relaxed">
-          Facilitating evolving market demands, the quality management system ISO 9001 was revised in 2015.
-          Organizations that are currently certified to ISO 9001:2008 need to complete the transition to the revised
-          standard by September 15, 2018.
+          Facilitating evolving market demands, the quality management system ISO 9001 was revised in 2015, replacing
+          the previous ISO 9001:2008 edition.
         </p>
 
         <h3 className="text-xl font-semibold text-[#033097] mt-8">Benefits:</h3>

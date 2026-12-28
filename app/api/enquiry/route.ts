@@ -1,4 +1,6 @@
 import { enquirySchema } from "@/lib/enquiry-schema"
+import { isAllowed } from "@/lib/rate_limit"
+import { sendEnquiryAlert } from "@/lib/send-enquiry-alert"
 
 const MAX_BODY_LENGTH = 20_000
 const TIMEOUT_MS = 8_000
@@ -21,6 +23,9 @@ export async function POST(req: Request) {
     console.error("Enquiry not saved: missing environment variables")
     return fail("We couldn't save your enquiry. Please call us instead.", 503)
   }
+
+  const ip = req.headers.get("x-forwarded-for")?.split(",")[0].trim() || "unknown"
+  if (!await isAllowed(ip)) return fail("Too many attempts. Please try again later.", 429)
 
   const text = await req.text()
   if (text.length > MAX_BODY_LENGTH) return fail("Your message is too long.", 413)
@@ -61,6 +66,8 @@ export async function POST(req: Request) {
       signal: AbortSignal.timeout(TIMEOUT_MS),
     })
     if (!saved.ok) throw new Error(`database returned ${saved.status}`)
+
+    await sendEnquiryAlert(parsed.data)
 
     return Response.json({ ok: true }, { status: 201 })
   } catch (error) {
