@@ -18,11 +18,11 @@ export default function MobileMenu() {
     <>
       <Sheet open={isOpen} onOpenChange={setIsOpen}>
         <SheetTrigger asChild>
-          <Button variant="ghost" size="sm" className="md:hidden">
+          <Button variant="ghost" size="icon" aria-label="Open menu" className="lg:hidden h-10 w-10">
             <Menu className="h-6 w-6" />
           </Button>
         </SheetTrigger>
-        <SheetContent side="right" className="w-[300px] sm:w-[400px]">
+        <SheetContent side="right" className="w-[300px] sm:w-[400px] overflow-y-auto">
           <SheetHeader>
             <SheetTitle className="text-left">
               <span className="text-[#033097]">MM</span>
@@ -54,7 +54,7 @@ export default function MobileMenu() {
                     Accreditations
                   </Link>
                   <Link
-                    href="/about/why-ecl"
+                    href="/about/why-mm-solutions"
                     className="block py-2 text-gray-600 hover:text-[#033097]"
                     onClick={closeMenu}
                   >

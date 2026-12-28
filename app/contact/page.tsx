@@ -29,7 +29,7 @@ export default function ContactPage() {
         <div className="container mx-auto px-4">
           <div className="grid lg:grid-cols-2 gap-12">
             {/* Contact Form */}
-            <div className="bg-white rounded-lg shadow-lg p-8">
+            <div className="min-w-0 bg-white rounded-lg shadow-lg p-5 sm:p-8">
               <div className="mb-8">
                 <h2 className="text-2xl font-bold text-[#033097] mb-2">CONTACT NOW</h2>
                 <p className="text-gray-600">Have Question? Write a Message</p>
@@ -41,7 +41,7 @@ export default function ContactPage() {
 
             {/* Contact Information */}
             <div className="space-y-8">
-              <div className="bg-white rounded-lg shadow-lg p-8">
+              <div className="bg-white rounded-lg shadow-lg p-5 sm:p-8">
                 <h2 className="text-2xl font-bold text-[#033097] mb-6">Contact Information</h2>
 
                 <div className="space-y-6">
@@ -51,7 +51,9 @@ export default function ContactPage() {
                     </div>
                     <div>
                       <h3 className="font-semibold text-gray-800">Phone:</h3>
-                      <p className="text-[#033097] font-semibold">+91 8506070721</p>
+                      <a href="tel:+918506070721" className="text-[#033097] font-semibold hover:underline">
+                        +91 8506070721
+                      </a>
                     </div>
                   </div>
 
@@ -64,7 +66,12 @@ export default function ContactPage() {
                       <p className="text-gray-600">
                         Our support team will get back to you in 24-h during standard business hours.
                       </p>
-                      <p className="text-[#033097] font-semibold">info@mmsolutions.co.in</p>
+                      <a
+                        href="mailto:info@mmsolutions.co.in"
+                        className="text-[#033097] font-semibold hover:underline break-all"
+                      >
+                        info@mmsolutions.co.in
+                      </a>
                     </div>
                   </div>
 
@@ -92,7 +99,7 @@ export default function ContactPage() {
                 </div>
               </div>
 
-              <div className="bg-white rounded-lg shadow-lg p-8">
+              <div className="bg-white rounded-lg shadow-lg p-5 sm:p-8">
                 <h2 className="text-2xl font-bold text-[#033097] mb-4">Our Location</h2>
                 <div className="aspect-video w-full bg-gray-200 rounded-lg overflow-hidden">
                   <iframe 

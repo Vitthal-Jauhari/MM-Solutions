@@ -13,6 +13,7 @@ export default function HACCPPage() {
       breadcrumb="HACCP Certification"
       pageId="WP707"
       lastUpdated="07 Jun, 2025, 12:00PM"
+      certificationType="HACCP"
     >
       <div className="space-y-6">
         <h3 className="text-2xl font-bold text-[#033097]">HACCP (Hazard Analysis Critical Control Points)</h3>

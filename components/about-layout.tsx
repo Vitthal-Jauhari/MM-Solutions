@@ -42,13 +42,15 @@ export default function AboutLayout({
       {/* Content Section */}
       <section className="py-16 bg-gray-50">
         <div className="container mx-auto px-4">
-          <div className="flex flex-col md:flex-row md:items-start gap-12">
+          <div className="flex flex-col lg:flex-row lg:items-start gap-8 lg:gap-12">
             {/* Page Info */}
-            <div className="w-full md:w-auto md:flex-1">
-              <div className="flex flex-col md:flex-row md:items-center md:justify-between mb-6 pb-4 border-b border-gray-200">
-                <div className="flex items-center text-gray-700 mb-2 md:mb-0">
-                  <Phone className="w-4 h-4 mr-2 text-[#033097]" />
-                  <span className="font-semibold">+918506070721</span>
+            <div className="w-full min-w-0 lg:w-auto lg:flex-1">
+              <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-6 pb-4 border-b border-gray-200">
+                <div className="flex items-center text-gray-700 whitespace-nowrap">
+                  <Phone className="w-4 h-4 mr-2 shrink-0 text-[#033097]" />
+                  <a href="tel:+918506070721" className="font-semibold hover:text-[#033097] hover:underline">
+                    +91 8506070721
+                  </a>
                 </div>
                 <span className="text-sm text-[#033097] font-medium">
                   Page ID: {pageId} | Last Updated {lastUpdated}
@@ -60,8 +62,8 @@ export default function AboutLayout({
             </div>
 
             {/* Contact Form Sidebar */}
-            <div className="w-full md:w-96 lg:w-[400px] flex-shrink-0">
-              <div className="sticky top-8">
+            <div className="w-full lg:w-96 xl:w-[400px] flex-shrink-0">
+              <div className="lg:sticky lg:top-24">
                 <ContactForm certificationType={certificationType} />
 
                 {/* Image below contact form for About pages only */}

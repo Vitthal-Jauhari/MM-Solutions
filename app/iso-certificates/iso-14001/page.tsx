@@ -14,6 +14,7 @@ export default function ISO14001Page() {
       breadcrumb="ISO 14001 Certification"
       pageId="WP702"
       lastUpdated="07 Jun, 2025, 10:45AM"
+      certificationType="ISO 14001"
     >
       <div className="space-y-6">
         <h3 className="text-2xl font-bold text-[#033097]">ISO 14001:2015 Environmental Management System</h3>

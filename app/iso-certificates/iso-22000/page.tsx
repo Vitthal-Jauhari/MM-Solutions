@@ -13,6 +13,7 @@ export default function ISO22000Page() {
       breadcrumb="ISO 22000 Certification"
       pageId="WP703"
       lastUpdated="07 Jun, 2025, 11:00AM"
+      certificationType="ISO 22000"
     >
       <div className="space-y-6">
         <p className="text-gray-600 leading-relaxed">
