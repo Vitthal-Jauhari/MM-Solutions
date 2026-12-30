@@ -1,5 +1,5 @@
 import type React from "react"
-import type { Metadata } from "next"
+import type { Metadata, Metadata } from "next"
 import { Inter } from "next/font/google"
 import WhatsAppButton from "@/components/whatsapp-button"
 import "./globals.css"
@@ -7,10 +7,10 @@ import "./globals.css"
 const inter = Inter({ subsets: ["latin"] })
 
 export const metadata: Metadata = {
-  title: "MM Solutions - ISO Certification Services",
-  description:
-    "Professional ISO certification services including ISO 9001, ISO 14001, ISO 45001 and more. Get certified with our expert team.",
-    generator: 'v0.dev'
+  metadataBase: new URL("https://mmsolutions.co.in"),
+  title: "ISO Certification Services in New Delhi || MM Solutions",
+  description: "MM Solutions offers ISO certification services including ISO 9001, ISO 14001 and ISO 45001. Contact our team in New Delhi.",
+  alternates: { canonical: "./" },
 }
 
 export default function RootLayout({
