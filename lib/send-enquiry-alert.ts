@@ -2,7 +2,7 @@ import type { z } from "zod"
 import type { enquirySchema } from "@/lib/enquiry-schema"
 
 const DEFAULT_ALERT_EMAIL = "info@mmsolutions.co.in"
-const DEFAULT_ALERT_FROM = "MM Solutions <onboarding@resend.dev>"
+const DEFAULT_ALERT_FROM = "MM Solutions <noreply@contact.mmsolutions.co.in>"
 const EMAIL_TIMEOUT_MS = 8_000
 
 type EnquiryData = z.infer<typeof enquirySchema>
@@ -15,7 +15,11 @@ export async function sendEnquiryAlert(enquiry: EnquiryData): Promise<void> {
   }
 
   const from = process.env.ALERT_EMAIL_FROM?.trim() || DEFAULT_ALERT_FROM
-  const to = process.env.ALERT_EMAIL_TO?.trim() || DEFAULT_ALERT_EMAIL
+  const recipients = (process.env.ALERT_EMAIL_TO ?? "")
+    .split(",")
+    .map((email) => email.trim())
+    .filter(Boolean)
+  const to = recipients.length > 0 ? recipients : [DEFAULT_ALERT_EMAIL]
   const safeName = enquiry.name.replace(/[\r\n]+/g, " ")
 
   const lines = [
@@ -42,7 +46,7 @@ export async function sendEnquiryAlert(enquiry: EnquiryData): Promise<void> {
       },
       body: JSON.stringify({
         from,
-        to: [to],
+        to,
         reply_to: enquiry.email,
         subject: `New enquiry from ${safeName}`,
         text: lines.join("\n"),
