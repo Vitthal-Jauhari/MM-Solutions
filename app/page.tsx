@@ -2,8 +2,6 @@ import type { Metadata } from "next"
 import Header from "@/components/header"
 import HeroSection from "@/components/hero-section"
 import MainContent from "@/components/main-content"
-import CertificationsSection from "@/components/certifications-section"
-import WhyChooseUs from "@/components/why-choose-us"
 import ProcessSteps from "@/components/process-steps"
 import Footer from "@/components/footer"
 
@@ -71,8 +69,6 @@ export default function HomePage() {
       <main>
         <HeroSection />
         <MainContent />
-        <CertificationsSection />
-        <WhyChooseUs />
         <ProcessSteps />
       </main>
       <Footer />
