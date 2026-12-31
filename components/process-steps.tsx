@@ -1,3 +1,6 @@
+import Link from "next/link"
+import { ArrowRight } from "lucide-react"
+
 export default function ProcessSteps() {
   const steps = [
     { number: "1", title: "Consultation", color: "border-red-400 text-red-500" },
@@ -21,7 +24,7 @@ export default function ProcessSteps() {
           </p>
         </div>
 
-        <div className="mb-12">
+        <div className="mb-8">
           <h3 className="text-2xl font-bold text-center text-[#033097] mb-8">STEPS TO GET ISO CERTIFICATION</h3>
 
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
@@ -36,6 +39,16 @@ export default function ProcessSteps() {
               </div>
             ))}
           </div>
+        </div>
+
+        <div className="text-center">
+          <Link
+            href="/about/certifications-methodology"
+            className="inline-flex items-center text-sm font-semibold text-[#033097] hover:underline"
+          >
+            Explore our full certification methodology
+            <ArrowRight aria-hidden="true" className="ml-1.5 h-4 w-4" />
+          </Link>
         </div>
       </div>
     </section>
