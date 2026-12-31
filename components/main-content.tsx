@@ -8,19 +8,20 @@ export default function MainContent() {
       <div className="container mx-auto px-4">
         <div className="grid lg:grid-cols-2 gap-12">
           <div className="min-w-0 space-y-6">
-            <h2 className="text-3xl font-bold text-[#033097] mb-6">ISO Certification</h2>
+            <h2 className="text-3xl font-bold text-[#033097] mb-6">About MM Solutions</h2>
 
             <div className="prose prose-gray max-w-none">
               <p className="text-gray-600 leading-relaxed mb-4">
-                At MM Solutions, we follow ISO 9001 standards to ensure our quality management system delivers
-                consistent value to our clients. ISO 9001 is the globally recognized benchmark for quality, trusted by
-                over a million organizations across more than 170 countries.
+                MM Solutions is a New Delhi-based consultancy offering ISO certification guidance, process
+                implementation, training, and compliance support at competitive rates. Working with experienced,
+                independent certification bodies, we support businesses across India, the Middle East, and worldwide in
+                sectors such as manufacturing, IT, healthcare, and food safety.
               </p>
 
               <p className="text-gray-600 leading-relaxed mb-6">
-                Our commitment to ISO 9001 reflects our focus on customer satisfaction, leadership-driven quality,
-                streamlined processes, and a culture of continuous improvement. By aligning with these principles, MM
-                Solutions guarantees reliable, high-quality certification services that drive business excellence.
+                We assist organizations with documentation, implementation, and audit readiness across standards
+                including ISO 9001, ISO 14001, ISO 45001, ISO 22000, ISO 27001, HACCP, GMP, GLP, and SA 8000, along
+                with ISO training and company registration services (Pvt Ltd, LLP, OPC, Partnership, and GST).
               </p>
             </div>
 

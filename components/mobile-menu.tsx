@@ -1,12 +1,14 @@
 "use client"
 
 import { useState } from "react"
+import Image from "next/image"
 import Link from "next/link"
 import { Button } from "@/components/ui/button"
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet"
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion"
 import { Menu } from "lucide-react"
 import EnquireModal from "@/components/enquire-modal"
+import mmLogo from "@/app/icon.png"
 
 export default function MobileMenu() {
   const [isOpen, setIsOpen] = useState(false)
@@ -24,9 +26,11 @@ export default function MobileMenu() {
         </SheetTrigger>
         <SheetContent side="right" className="w-[300px] sm:w-[400px] overflow-y-auto">
           <SheetHeader>
-            <SheetTitle className="text-left">
-              <span className="text-[#033097]">MM</span>
-              <span className="text-sm text-[#033097] block font-normal">Solutions</span>
+            <SheetTitle className="w-fit text-left">
+              <span className="inline-flex flex-col items-center leading-none">
+                <Image src={mmLogo} alt="MM" width={336} height={229} className="h-9 w-auto object-contain" />
+                <span className="-mt-0.5 text-xs font-medium tracking-wide text-[#033097]">Solutions</span>
+              </span>
             </SheetTitle>
           </SheetHeader>
 

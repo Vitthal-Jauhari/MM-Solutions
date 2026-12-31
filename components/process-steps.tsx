@@ -12,7 +12,7 @@ export default function ProcessSteps() {
     <section className="py-16 bg-gradient-to-b from-blue-50 to-purple-50">
       <div className="container mx-auto px-4">
         <div className="text-center mb-12">
-          <h2 className="text-3xl font-bold text-[#033097] mb-6">Easy Certification Process</h2>
+          <h2 className="text-3xl font-bold text-[#033097] mb-6">Certification process</h2>
           <p className="text-gray-600 max-w-4xl mx-auto leading-relaxed">
             We have an expert team with more than 7+ years of experience in the field of ISO Certification that helps
             your company to be ISO Certified. Our easy certification process helps you get internationally accepted

@@ -1,5 +1,5 @@
 import type React from "react"
-import type { Metadata, Metadata } from "next"
+import type { Metadata } from "next"
 import { Inter } from "next/font/google"
 import WhatsAppButton from "@/components/whatsapp-button"
 import "./globals.css"
