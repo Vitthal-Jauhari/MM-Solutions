@@ -18,7 +18,7 @@ export default function ContactPage() {
       <section className="bg-gradient-to-r from-[#033097] via-blue-600 to-blue-800 py-16 text-white">
         <div className="container mx-auto px-4">
           <div className="text-center">
-            <h1 className="text-4xl md:text-5xl font-bold text-white mb-4">Contact Us</h1>
+            <h1 className="text-4xl md:text-5xl font-bold tracking-tight text-white mb-4">Contact Us</h1>
             <p className="text-xl text-blue-100">Get in touch with our certification experts</p>
           </div>
         </div>
@@ -102,14 +102,15 @@ export default function ContactPage() {
               <div className="bg-white rounded-lg shadow-lg p-5 sm:p-8">
                 <h2 className="text-2xl font-bold text-[#033097] mb-4">Our Location</h2>
                 <div className="aspect-video w-full bg-gray-200 rounded-lg overflow-hidden">
-                  <iframe 
-                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3502.246947699722!2d77.06850307550047!3d28.62235997567035!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x390d04c5a1bb3529%3A0xc1965ce118dae111!2sJaina%20Tower%20III!5e0!3m2!1sen!2sin!4v1749322424048!5m2!1sen!2sin"width="100%"
+                  <iframe
+                    title="MM Solutions office location map"
+                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3502.246947699722!2d77.06850307550047!3d28.62235997567035!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x390d04c5a1bb3529%3A0xc1965ce118dae111!2sJaina%20Tower%20III!5e0!3m2!1sen!2sin!4v1749322424048!5m2!1sen!2sin"
+                    width="100%"
                     height="100%"
                     style={{ border: 0 }}
                     allowFullScreen
                     loading="lazy"
-                    >
-                  </iframe>
+                  ></iframe>
                 </div>
               </div>
             </div>

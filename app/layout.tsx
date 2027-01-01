@@ -7,7 +7,7 @@ import "./globals.css"
 const inter = Inter({ subsets: ["latin"] })
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://mmsolutions.co.in"),
+  metadataBase: new URL("https://www.mmsolutions.co.in"),
   title: "ISO Certification Services in New Delhi || MM Solutions",
   description: "MM Solutions offers ISO certification services including ISO 9001, ISO 14001 and ISO 45001. Contact our team in New Delhi.",
   alternates: { canonical: "./" },
