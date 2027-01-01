@@ -92,8 +92,8 @@ export default function Turnstile() {
     return (
       <p role="alert" className="text-sm font-medium">
         This form is unavailable right now. Please call{" "}
-        <a href="tel:+918506070721" className="underline">
-          +91 8506070721
+        <a href="tel:+919313001773" className="underline">
+          +91 9313001773
         </a>
         .
       </p>

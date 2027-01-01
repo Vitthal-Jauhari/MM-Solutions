@@ -47,7 +47,7 @@ export function useEnquiryForm(source: EnquirySource, { successMs = 5000, onDone
       }, successMs)
     } catch (err) {
       const message = err instanceof Error && !(err instanceof TypeError) ? err.message : ""
-      setError(message || "We couldn't send your enquiry. Please try again or call +91 8506070721.")
+      setError(message || "We couldn't send your enquiry. Please try again or call +91 9313001773.")
       setCaptchaKey((key) => key + 1)
     } finally {
       setIsSubmitting(false)

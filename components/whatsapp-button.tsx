@@ -1,4 +1,4 @@
-const WHATSAPP_NUMBER = "918506070721"
+const WHATSAPP_NUMBER = "919313001773"
 const WHATSAPP_MESSAGE = "Hello MM Solutions, I would like to enquire about ISO certification."
 
 export const WHATSAPP_URL = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(WHATSAPP_MESSAGE)}`

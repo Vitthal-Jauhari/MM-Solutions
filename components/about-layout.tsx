@@ -48,8 +48,8 @@ export default function AboutLayout({
               <div className="flex items-center mb-6 pb-4 border-b border-gray-200">
                 <div className="flex items-center text-gray-700 whitespace-nowrap">
                   <Phone className="w-4 h-4 mr-2 shrink-0 text-[#033097]" />
-                  <a href="tel:+918506070721" className="font-semibold hover:text-[#033097] hover:underline">
-                    +91 8506070721
+                  <a href="tel:+919313001773" className="font-semibold hover:text-[#033097] hover:underline">
+                    +91 9313001773
                   </a>
                 </div>
               </div>

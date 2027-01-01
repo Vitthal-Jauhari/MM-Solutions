@@ -109,8 +109,8 @@ export default function EnquirePage() {
                 </p>
                 <div className="flex items-center space-x-2">
                   <Phone className="h-5 w-5" />
-                  <a href="tel:+918506070721" className="font-semibold hover:underline">
-                    +91 8506070721
+                  <a href="tel:+919313001773" className="font-semibold hover:underline">
+                    +91 9313001773
                   </a>
                 </div>
               </div>

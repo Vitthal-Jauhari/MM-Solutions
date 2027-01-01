@@ -62,8 +62,8 @@ export default function Footer() {
             </Button>
             <p className="text-sm text-blue-100">
               or call{" "}
-              <a className="font-semibold text-white hover:underline" href="tel:+918506070721">
-                +91 8506070721
+              <a className="font-semibold text-white hover:underline" href="tel:+919313001773">
+                +91 9313001773
               </a>
             </p>
           </div>
@@ -101,7 +101,7 @@ export default function Footer() {
                   <WhatsAppIcon className="size-5" />
                 </a>
                 <a
-                  href="tel:+918506070721"
+                  href="tel:+919313001773"
                   aria-label="Call MM Solutions"
                   className="inline-flex size-11 items-center justify-center rounded-full bg-blue-600 text-white transition-colors hover:bg-blue-500 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-300 focus-visible:ring-offset-2 focus-visible:ring-offset-[#0d1d31]"
                 >
@@ -177,12 +177,12 @@ export default function Footer() {
               Contact Us
             </h2>
             <div className="flex flex-col gap-4">
-              <a className={contactLinkClassName} href="tel:+918506070721">
+              <a className={contactLinkClassName} href="tel:+919313001773">
                 <span className="inline-flex size-10 shrink-0 items-center justify-center rounded-full bg-blue-700 text-white">
                   <Phone aria-hidden="true" className="size-4" />
                 </span>
                 <span className="pt-0.5">
-                  <span className="block font-medium text-slate-200">+91 8506070721</span>
+                  <span className="block font-medium text-slate-200">+91 9313001773</span>
                   <span className="mt-1 block text-sm text-slate-400">Call us</span>
                 </span>
               </a>

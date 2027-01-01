@@ -29,7 +29,7 @@ const structuredData = {
   url: "https://www.mmsolutions.co.in",
   description:
     "New Delhi-based consultancy providing ISO certification guidance, compliance advisory, documentation, implementation, and training services.",
-  telephone: "+91-8506070721",
+  telephone: "+91-9313001773",
   email: "info@mmsolutions.co.in",
   address: {
     "@type": "PostalAddress",

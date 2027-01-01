@@ -93,7 +93,7 @@ and `<Footer />`. `<WhatsAppButton />` is mounted once globally in `app/layout.t
    </section>
    ```
 2. **About & Certification Pages** — use `components/about-layout.tsx`:
-   - Left (`w-full min-w-0 lg:flex-1`): clickable phone strip (`+91 8506070721`) + `prose prose-gray max-w-none`.
+   - Left (`w-full min-w-0 lg:flex-1`): clickable phone strip (`+91 9313001773`) + `prose prose-gray max-w-none`.
    - Right (`w-full lg:w-96 xl:w-[400px] flex-shrink-0`): sticky `lg:top-24` `<ContactForm certificationType={...} />`.
    - Do **not** render `Page ID | Last Updated` or `/placeholder.svg` images.
 3. **Contact / Enquire Pages** (`app/contact/page.tsx`, `app/enquire/page.tsx`):
@@ -127,11 +127,11 @@ All enquiry forms share backend logic and option lists:
 - **Drawer / sheet timing** (`components/ui/sheet.tsx`): `300ms` open and close with `motion-reduce:transition-none motion-reduce:animate-none`.
 - **Framer Motion** (`components/success-animation.tsx`): spring `stiffness: 260, damping: 32`, respecting `useReducedMotion()`.
 - **Smooth scroll** (`app/globals.css`): gated behind `(min-width: 769px) and (prefers-reduced-motion: no-preference)`.
-- **Links & icon buttons:** clickable `tel:+918506070721` and `mailto:info@mmsolutions.co.in` links, `break-all` on emails inside narrow columns, `aria-label` on icon-only buttons, `focus-visible` rings on interactive footer/header controls.
+- **Links & icon buttons:** clickable `tel:+919313001773` and `mailto:info@mmsolutions.co.in` links, `break-all` on emails inside narrow columns, `aria-label` on icon-only buttons, `focus-visible` rings on interactive footer/header controls.
 
 ## 7. Brand Details & SEO Conventions
 - **Canonical base URL:** `https://www.mmsolutions.co.in` (always include `www`).
-- **Phone:** `+91 8506070721` (`tel:+918506070721`)
+- **Phone:** `+91 9313001773` (`tel:+919313001773`)
 - **Email:** `info@mmsolutions.co.in` (`mailto:info@mmsolutions.co.in`)
 - **Address:** `217, LSC, Jaina Tower-III, A1 Janakpuri, New Delhi-110058, India`
 - **Root metadata:** `app/layout.tsx` defines `metadataBase`, default `title`, `description`, and `alternates: { canonical: "./" }`. Do not accidentally override the homepage title in `app/page.tsx` unless intentionally changing the live title.

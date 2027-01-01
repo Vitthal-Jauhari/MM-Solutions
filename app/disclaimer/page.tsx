@@ -101,8 +101,8 @@ export default function DisclaimerPage() {
           </p>
           <p>
             Phone:{" "}
-            <a href="tel:+918506070721" className="font-medium text-[#033097] hover:underline">
-              +91 8506070721
+            <a href="tel:+919313001773" className="font-medium text-[#033097] hover:underline">
+              +91 9313001773
             </a>
           </p>
         </address>

@@ -39,8 +39,8 @@ export default function ContactForm({
 
   const renderFormSubtitle = () => {
     const phoneLink = (
-      <a href="tel:+918506070721" className="underline hover:text-white">
-        +91 8506070721
+      <a href="tel:+919313001773" className="underline hover:text-white">
+        +91 9313001773
       </a>
     )
     if (certificationType) {

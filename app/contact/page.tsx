@@ -51,8 +51,8 @@ export default function ContactPage() {
                     </div>
                     <div>
                       <h3 className="font-semibold text-gray-800">Phone:</h3>
-                      <a href="tel:+918506070721" className="text-[#033097] font-semibold hover:underline">
-                        +91 8506070721
+                      <a href="tel:+919313001773" className="text-[#033097] font-semibold hover:underline">
+                        +91 9313001773
                       </a>
                     </div>
                   </div>

@@ -1,5 +1,5 @@
-const SUPPORT_PHONE = "+91 8506070721"
-const SUPPORT_PHONE_HREF = "tel:+918506070721"
+const SUPPORT_PHONE = "+91 9313001773"
+const SUPPORT_PHONE_HREF = "tel:+919313001773"
 
 interface FormErrorProps {
   message: string
