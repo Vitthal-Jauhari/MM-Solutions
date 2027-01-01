@@ -24,7 +24,7 @@ export default function Header() {
             </div>
 
             <nav className="hidden lg:flex items-center space-x-6 xl:space-x-8 whitespace-nowrap">
-              <Link href="/" className="text-gray-700 hover:text-[#033097] font-medium">
+              <Link href="/" className="text-sm text-gray-700 hover:text-[#033097] font-medium">
                 HOME
               </Link>
 
@@ -218,7 +218,7 @@ export default function Header() {
                 </DropdownMenuContent>
               </DropdownMenu>
 
-              <Link href="/contact" className="text-gray-700 hover:text-[#033097] font-medium">
+              <Link href="/contact" className="text-sm text-gray-700 hover:text-[#033097] font-medium">
                 CONTACT US
               </Link>
             </nav>

@@ -3,6 +3,24 @@ import { z } from "zod"
 export const enquirySources = ["home", "footer", "popup", "contact", "enquire"] as const
 export type EnquirySource = (typeof enquirySources)[number]
 
+export const certificationOptions = [
+  { value: "iso-9001", label: "ISO 9001 - Quality Management" },
+  { value: "iso-14001", label: "ISO 14001 - Environmental Management" },
+  { value: "iso-22000", label: "ISO 22000 - Food Safety Management" },
+  { value: "iso-27001", label: "ISO 27001 - Information Security" },
+  { value: "iso-28000", label: "ISO 28000 - Supply Chain Security" },
+  { value: "iso-31000", label: "ISO 31000 - Risk Management" },
+  { value: "iso-20000", label: "ISO 20000 - IT Service Management" },
+  { value: "iso-50001", label: "ISO 50001 - Energy Management" },
+  { value: "iso-45001", label: "ISO 45001 - Occupational Health & Safety" },
+  { value: "haccp", label: "HACCP - Food Safety" },
+  { value: "gmp", label: "GMP - Good Manufacturing Practice" },
+  { value: "glp", label: "GLP - Good Laboratory Practice" },
+  { value: "ohsas-18001", label: "OHSAS 18001 - Occupational Health & Safety" },
+  { value: "sa-8000", label: "SA 8000 - Social Accountability" },
+  { value: "other", label: "Other Services" },
+] as const
+
 const optionalText = (max: number) =>
   z
     .string()
