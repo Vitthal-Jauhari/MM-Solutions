@@ -59,11 +59,9 @@ export default function AboutLayout({
             </div>
 
             {/* Contact Form Sidebar */}
-            <div className="w-full lg:w-96 xl:w-[400px] flex-shrink-0">
-              <div className="lg:sticky lg:top-24">
-                <ContactForm certificationType={certificationType} />
-              </div>
-            </div>
+            <aside className="w-full lg:w-96 xl:w-[400px] flex-shrink-0 lg:sticky lg:top-24 lg:self-start">
+              <ContactForm variant="sidebar" certificationType={certificationType} />
+            </aside>
           </div>
         </div>
       </section>

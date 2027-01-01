@@ -49,21 +49,23 @@ export default function ContactForm({
     return <>Fill Below Details For Call Back or Call {phoneLink}</>
   }
 
+  const isSidebar = variant === "sidebar"
+
   // Show dropdown when certification type is not specified and not explicitly hidden
   const shouldShowDropdown = !certificationType && !hideDropdown
 
   return (
     <Card className="min-w-0 overflow-hidden border-2 border-gray-200 shadow-xl bg-white">
-      <CardHeader className="bg-gradient-to-r from-[#033097] to-blue-600 p-4 sm:p-6 text-white">
+      <CardHeader className={`bg-gradient-to-r from-[#033097] to-blue-600 text-white ${isSidebar ? "p-4 sm:p-5" : "p-4 sm:p-6"}`}>
         <CardTitle className="text-xl font-bold text-white">{getFormTitle()}</CardTitle>
         <p className="text-sm text-blue-100">{renderFormSubtitle()}</p>
       </CardHeader>
 
-      <CardContent className="p-4 sm:p-6 space-y-4">
+      <CardContent className={isSidebar ? "p-4 sm:p-5" : "p-4 sm:p-6 space-y-4"}>
         {isSuccess ? (
           <SuccessAnimation message="Your form has been submitted successfully!" />
         ) : (
-          <form onSubmit={handleSubmit} className="space-y-4">
+          <form onSubmit={handleSubmit} className={isSidebar ? "space-y-3" : "space-y-4"}>
             <div className="space-y-1.5">
               <Label htmlFor={`${idPrefix}-name`} className="text-gray-700">
                 Full Name <span className="text-red-700" aria-hidden="true">*</span>
@@ -147,7 +149,7 @@ export default function ContactForm({
                 name="message"
                 placeholder="Message For Us"
                 required
-                className="border-gray-300 focus:border-[#033097] focus:ring-[#033097] min-h-[100px]"
+                className={`border-gray-300 focus:border-[#033097] focus:ring-[#033097] ${isSidebar ? "min-h-[76px]" : "min-h-[100px]"}`}
                 disabled={isSubmitting}
               />
             </div>
