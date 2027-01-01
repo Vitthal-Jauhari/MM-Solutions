@@ -1,12 +1,14 @@
 "use client"
 
 import { useState } from "react"
+import Image from "next/image"
 import Link from "next/link"
 import { Button } from "@/components/ui/button"
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu"
 import { ChevronDown } from "lucide-react"
 import EnquireModal from "@/components/enquire-modal"
 import MobileMenu from "@/components/mobile-menu"
+import mmLogo from "@/app/icon.png"
 
 export default function Header() {
   const [isEnquireModalOpen, setIsEnquireModalOpen] = useState(false)
@@ -17,9 +19,16 @@ export default function Header() {
         <div className="container mx-auto px-4 py-4">
           <div className="flex items-center justify-between">
             <div className="flex items-center space-x-2 shrink-0">
-              <Link href="/" className="text-2xl font-bold leading-tight">
-                <span className="text-[#033097]">MM</span>
-                <div className="text-sm text-[#033097] font-normal">Solutions</div>
+              <Link href="/" className="inline-flex flex-col items-center leading-none">
+                <Image
+                  src={mmLogo}
+                  alt="MM"
+                  width={336}
+                  height={229}
+                  priority
+                  className="h-9 w-auto object-contain"
+                />
+                <span className="-mt-0.5 text-xs font-medium tracking-wide text-[#033097]">Solutions</span>
               </Link>
             </div>
 

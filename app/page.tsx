@@ -1,16 +1,73 @@
+import type { Metadata } from "next"
 import Header from "@/components/header"
 import HeroSection from "@/components/hero-section"
 import MainContent from "@/components/main-content"
 import ProcessSteps from "@/components/process-steps"
 import Footer from "@/components/footer"
 
+export const metadata: Metadata = {
+  openGraph: {
+    title: "ISO Certification Services in New Delhi || MM Solutions",
+    description:
+      "MM Solutions offers ISO certification services including ISO 9001, ISO 14001 and ISO 45001. Contact our team in New Delhi.",
+    url: "/",
+    siteName: "MM Solutions",
+    type: "website",
+  },
+  twitter: {
+    card: "summary",
+    title: "ISO Certification Services in New Delhi || MM Solutions",
+    description:
+      "MM Solutions offers ISO certification services including ISO 9001, ISO 14001 and ISO 45001. Contact our team in New Delhi.",
+  },
+}
+
+const structuredData = {
+  "@context": "https://schema.org",
+  "@type": "ProfessionalService",
+  name: "MM Solutions",
+  url: "https://www.mmsolutions.co.in",
+  description:
+    "New Delhi-based consultancy providing ISO certification guidance, compliance advisory, documentation, implementation, and training services.",
+  telephone: "+91-8506070721",
+  email: "info@mmsolutions.co.in",
+  address: {
+    "@type": "PostalAddress",
+    streetAddress: "217, LSC, Jaina Tower-III, A1 Janakpuri",
+    addressLocality: "New Delhi",
+    postalCode: "110058",
+    addressCountry: "IN",
+  },
+  areaServed: ["India", "Middle East", "Worldwide"],
+  openingHoursSpecification: [
+    {
+      "@type": "OpeningHoursSpecification",
+      dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+      opens: "09:00",
+      closes: "18:00",
+    },
+    {
+      "@type": "OpeningHoursSpecification",
+      dayOfWeek: ["Saturday"],
+      opens: "09:00",
+      closes: "13:00",
+    },
+  ],
+}
+
 export default function HomePage() {
   return (
     <div className="min-h-screen bg-white">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
+      />
       <Header />
-      <HeroSection />
-      <MainContent />
-      <ProcessSteps />
+      <main>
+        <HeroSection />
+        <MainContent />
+        <ProcessSteps />
+      </main>
       <Footer />
     </div>
   )
