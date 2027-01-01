@@ -19,7 +19,7 @@ export default function EnquirePage() {
       <section className="bg-gradient-to-r from-[#033097] via-blue-600 to-blue-800 py-16 text-white">
         <div className="container mx-auto px-4">
           <div className="text-center">
-            <h1 className="text-4xl md:text-5xl font-bold text-white mb-4">Enquire Now</h1>
+            <h1 className="text-4xl md:text-5xl font-bold tracking-tight text-white mb-4">Enquire Now</h1>
             <p className="text-xl text-blue-100">Get a personalized quote for your certification needs</p>
           </div>
         </div>

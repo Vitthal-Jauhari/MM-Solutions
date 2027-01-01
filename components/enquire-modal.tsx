@@ -1,7 +1,9 @@
 "use client"
 
+import { useId } from "react"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
+import { Label } from "@/components/ui/label"
 import { Textarea } from "@/components/ui/textarea"
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog"
 import { X } from "lucide-react"
@@ -20,6 +22,7 @@ export default function EnquireModal({ isOpen, onClose }: EnquireModalProps) {
     successMs: 3000,
     onDone: onClose,
   })
+  const idPrefix = useId()
 
   return (
     <Dialog open={isOpen} onOpenChange={onClose}>
@@ -51,48 +54,82 @@ export default function EnquireModal({ isOpen, onClose }: EnquireModalProps) {
             <SuccessAnimation message="Your enquiry has been submitted successfully!" />
           ) : (
             <form onSubmit={handleSubmit} className="space-y-4">
-              <Input
-                type="text"
-                name="name"
-                placeholder="Your Name *"
-                required
-                className="border-gray-300 focus:border-[#033097] focus:ring-[#033097]"
-                disabled={isSubmitting}
-              />
+              <div className="space-y-1.5">
+                <Label htmlFor={`${idPrefix}-name`} className="text-gray-700">
+                  Full Name <span className="text-red-700" aria-hidden="true">*</span>
+                </Label>
+                <Input
+                  id={`${idPrefix}-name`}
+                  type="text"
+                  name="name"
+                  autoComplete="name"
+                  placeholder="Your Name"
+                  required
+                  className="border-gray-300 focus:border-[#033097] focus:ring-[#033097]"
+                  disabled={isSubmitting}
+                />
+              </div>
 
-              <Input
-                type="email"
-                name="email"
-                placeholder="Your Email *"
-                required
-                className="border-gray-300 focus:border-[#033097] focus:ring-[#033097]"
-                disabled={isSubmitting}
-              />
+              <div className="space-y-1.5">
+                <Label htmlFor={`${idPrefix}-email`} className="text-gray-700">
+                  Email <span className="text-red-700" aria-hidden="true">*</span>
+                </Label>
+                <Input
+                  id={`${idPrefix}-email`}
+                  type="email"
+                  name="email"
+                  autoComplete="email"
+                  placeholder="Your Email"
+                  required
+                  className="border-gray-300 focus:border-[#033097] focus:ring-[#033097]"
+                  disabled={isSubmitting}
+                />
+              </div>
 
-              <Input
-                type="tel"
-                name="phone"
-                placeholder="Your Phone Number *"
-                required
-                className="border-gray-300 focus:border-[#033097] focus:ring-[#033097]"
-                disabled={isSubmitting}
-              />
+              <div className="space-y-1.5">
+                <Label htmlFor={`${idPrefix}-phone`} className="text-gray-700">
+                  Phone Number <span className="text-red-700" aria-hidden="true">*</span>
+                </Label>
+                <Input
+                  id={`${idPrefix}-phone`}
+                  type="tel"
+                  name="phone"
+                  autoComplete="tel"
+                  placeholder="Your Phone Number"
+                  required
+                  className="border-gray-300 focus:border-[#033097] focus:ring-[#033097]"
+                  disabled={isSubmitting}
+                />
+              </div>
 
-              <Input
-                type="text"
-                name="company"
-                placeholder="Company Name"
-                className="border-gray-300 focus:border-[#033097] focus:ring-[#033097]"
-                disabled={isSubmitting}
-              />
+              <div className="space-y-1.5">
+                <Label htmlFor={`${idPrefix}-company`} className="text-gray-700">
+                  Company Name
+                </Label>
+                <Input
+                  id={`${idPrefix}-company`}
+                  type="text"
+                  name="company"
+                  autoComplete="organization"
+                  placeholder="Company Name"
+                  className="border-gray-300 focus:border-[#033097] focus:ring-[#033097]"
+                  disabled={isSubmitting}
+                />
+              </div>
 
-              <Textarea
-                name="message"
-                placeholder="Your Message *"
-                required
-                className="border-gray-300 focus:border-[#033097] focus:ring-[#033097] min-h-[100px]"
-                disabled={isSubmitting}
-              />
+              <div className="space-y-1.5">
+                <Label htmlFor={`${idPrefix}-message`} className="text-gray-700">
+                  Message <span className="text-red-700" aria-hidden="true">*</span>
+                </Label>
+                <Textarea
+                  id={`${idPrefix}-message`}
+                  name="message"
+                  placeholder="Your Message"
+                  required
+                  className="border-gray-300 focus:border-[#033097] focus:ring-[#033097] min-h-[100px]"
+                  disabled={isSubmitting}
+                />
+              </div>
 
               <Turnstile key={captchaKey} />
 

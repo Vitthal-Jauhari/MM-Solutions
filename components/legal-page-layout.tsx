@@ -24,7 +24,7 @@ export default function LegalPageLayout({ title, breadcrumb, lastUpdated, childr
             <span className="mx-2">•</span>
             <span>{breadcrumb}</span>
           </nav>
-          <h1 className="text-3xl sm:text-4xl md:text-5xl font-bold text-white mb-3">{title}</h1>
+          <h1 className="text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight text-white mb-3">{title}</h1>
           <p className="text-sm text-blue-100">Last updated: {lastUpdated}</p>
         </div>
       </section>

@@ -1,7 +1,9 @@
 "use client"
 
+import { useId } from "react"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
+import { Label } from "@/components/ui/label"
 import { Textarea } from "@/components/ui/textarea"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
@@ -9,6 +11,7 @@ import SuccessAnimation from "@/components/success-animation"
 import Turnstile from "@/components/turnstile"
 import FormError from "@/components/form-error"
 import { useEnquiryForm } from "@/hooks/use-enquiry-form"
+import { certificationOptions } from "@/lib/enquiry-schema"
 
 interface ContactFormProps {
   variant?: "default" | "sidebar"
@@ -24,6 +27,7 @@ export default function ContactForm({
   hideDropdown = false,
 }: ContactFormProps) {
   const { handleSubmit, isSubmitting, isSuccess, error, captchaKey } = useEnquiryForm("home")
+  const idPrefix = useId()
 
   // Dynamic form title based on certification type
   const getFormTitle = () => {
@@ -45,23 +49,6 @@ export default function ContactForm({
     return <>Fill Below Details For Call Back or Call {phoneLink}</>
   }
 
-  const certificationOptions = [
-    { value: "iso-9001", label: "ISO 9001 - Quality Management" },
-    { value: "iso-14001", label: "ISO 14001 - Environmental Management" },
-    { value: "iso-22000", label: "ISO 22000 - Food Safety Management" },
-    { value: "iso-27001", label: "ISO 27001 - Information Security" },
-    { value: "iso-28000", label: "ISO 28000 - Supply Chain Security" },
-    { value: "iso-31000", label: "ISO 31000 - Risk Management" },
-    { value: "iso-20000", label: "ISO 20000 - IT Service Management" },
-    { value: "iso-50001", label: "ISO 50001 - Energy Management" },
-    { value: "iso-45001", label: "ISO 45001 - Occupational Health & Safety" },
-    { value: "haccp", label: "HACCP - Food Safety" },
-    { value: "gmp", label: "GMP - Good Manufacturing Practice" },
-    { value: "glp", label: "GLP - Good Laboratory Practice" },
-    { value: "ohsas-18001", label: "OHSAS 18001 - Occupational Health & Safety" },
-    { value: "sa-8000", label: "SA 8000 - Social Accountability" },
-  ]
-
   // Show dropdown when certification type is not specified and not explicitly hidden
   const shouldShowDropdown = !certificationType && !hideDropdown
 
@@ -77,58 +64,93 @@ export default function ContactForm({
           <SuccessAnimation message="Your form has been submitted successfully!" />
         ) : (
           <form onSubmit={handleSubmit} className="space-y-4">
-            <Input
-              type="text"
-              name="name"
-              placeholder="Enter Your Name *"
-              required
-              className="border-gray-300 focus:border-[#033097] focus:ring-[#033097]"
-              disabled={isSubmitting}
-            />
+            <div className="space-y-1.5">
+              <Label htmlFor={`${idPrefix}-name`} className="text-gray-700">
+                Full Name <span className="text-red-700" aria-hidden="true">*</span>
+              </Label>
+              <Input
+                id={`${idPrefix}-name`}
+                type="text"
+                name="name"
+                autoComplete="name"
+                placeholder="Enter Your Name"
+                required
+                className="border-gray-300 focus:border-[#033097] focus:ring-[#033097]"
+                disabled={isSubmitting}
+              />
+            </div>
 
-            <Input
-              type="email"
-              name="email"
-              placeholder="Enter Your Email *"
-              required
-              className="border-gray-300 focus:border-[#033097] focus:ring-[#033097]"
-              disabled={isSubmitting}
-            />
+            <div className="space-y-1.5">
+              <Label htmlFor={`${idPrefix}-email`} className="text-gray-700">
+                Email <span className="text-red-700" aria-hidden="true">*</span>
+              </Label>
+              <Input
+                id={`${idPrefix}-email`}
+                type="email"
+                name="email"
+                autoComplete="email"
+                placeholder="Enter Your Email"
+                required
+                className="border-gray-300 focus:border-[#033097] focus:ring-[#033097]"
+                disabled={isSubmitting}
+              />
+            </div>
 
-            <Input
-              type="tel"
-              name="phone"
-              placeholder="Enter Your Phone No *"
-              required
-              className="border-gray-300 focus:border-[#033097] focus:ring-[#033097]"
-              disabled={isSubmitting}
-            />
+            <div className="space-y-1.5">
+              <Label htmlFor={`${idPrefix}-phone`} className="text-gray-700">
+                Phone Number <span className="text-red-700" aria-hidden="true">*</span>
+              </Label>
+              <Input
+                id={`${idPrefix}-phone`}
+                type="tel"
+                name="phone"
+                autoComplete="tel"
+                placeholder="Enter Your Phone No"
+                required
+                className="border-gray-300 focus:border-[#033097] focus:ring-[#033097]"
+                disabled={isSubmitting}
+              />
+            </div>
 
             {certificationType && <input type="hidden" name="certification" value={certificationType} />}
 
             {/* Show certification dropdown when appropriate */}
             {shouldShowDropdown && (
-              <Select name="certification" required disabled={isSubmitting}>
-                <SelectTrigger className="border-gray-300 focus:border-[#033097] focus:ring-[#033097]">
-                  <SelectValue placeholder="Select Certification Type *" />
-                </SelectTrigger>
-                <SelectContent>
-                  {certificationOptions.map((option) => (
-                    <SelectItem key={option.value} value={option.value}>
-                      {option.label}
-                    </SelectItem>
-                  ))}
-                </SelectContent>
-              </Select>
+              <div className="space-y-1.5">
+                <Label htmlFor={`${idPrefix}-certification`} className="text-gray-700">
+                  Certification Type <span className="text-red-700" aria-hidden="true">*</span>
+                </Label>
+                <Select name="certification" required disabled={isSubmitting}>
+                  <SelectTrigger
+                    id={`${idPrefix}-certification`}
+                    className="border-gray-300 focus:border-[#033097] focus:ring-[#033097]"
+                  >
+                    <SelectValue placeholder="Select Certification Type" />
+                  </SelectTrigger>
+                  <SelectContent>
+                    {certificationOptions.map((option) => (
+                      <SelectItem key={option.value} value={option.value}>
+                        {option.label}
+                      </SelectItem>
+                    ))}
+                  </SelectContent>
+                </Select>
+              </div>
             )}
 
-            <Textarea
-              name="message"
-              placeholder="Message For Us *"
-              required
-              className="border-gray-300 focus:border-[#033097] focus:ring-[#033097] min-h-[100px]"
-              disabled={isSubmitting}
-            />
+            <div className="space-y-1.5">
+              <Label htmlFor={`${idPrefix}-message`} className="text-gray-700">
+                Message <span className="text-red-700" aria-hidden="true">*</span>
+              </Label>
+              <Textarea
+                id={`${idPrefix}-message`}
+                name="message"
+                placeholder="Message For Us"
+                required
+                className="border-gray-300 focus:border-[#033097] focus:ring-[#033097] min-h-[100px]"
+                disabled={isSubmitting}
+              />
+            </div>
 
             <Turnstile key={captchaKey} />
 
@@ -136,7 +158,7 @@ export default function ContactForm({
 
             <Button
               type="submit"
-              className="w-full bg-gradient-to-r from-orange-400 to-orange-500 hover:from-orange-500 hover:to-orange-600 text-white font-semibold py-3 rounded-full transition-all duration-300 shadow-lg hover:shadow-xl"
+              className="w-full bg-gradient-to-r from-orange-400 to-orange-500 hover:from-orange-500 hover:to-orange-600 text-white font-semibold py-3 rounded-full shadow-lg hover:shadow-xl"
               disabled={isSubmitting}
             >
               {isSubmitting ? (

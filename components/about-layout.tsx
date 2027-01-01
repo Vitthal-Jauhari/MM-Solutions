@@ -34,7 +34,7 @@ export default function AboutLayout({
               <span className="mx-2">•</span>
               <span>{breadcrumb}</span>
             </nav>
-            <h1 className="text-4xl md:text-5xl font-bold text-white mb-4">{title}</h1>
+            <h1 className="text-4xl md:text-5xl font-bold tracking-tight text-white mb-4">{title}</h1>
           </div>
         </div>
       </section>
@@ -45,16 +45,13 @@ export default function AboutLayout({
           <div className="flex flex-col lg:flex-row lg:items-start gap-8 lg:gap-12">
             {/* Page Info */}
             <div className="w-full min-w-0 lg:w-auto lg:flex-1">
-              <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-6 pb-4 border-b border-gray-200">
+              <div className="flex items-center mb-6 pb-4 border-b border-gray-200">
                 <div className="flex items-center text-gray-700 whitespace-nowrap">
                   <Phone className="w-4 h-4 mr-2 shrink-0 text-[#033097]" />
                   <a href="tel:+918506070721" className="font-semibold hover:text-[#033097] hover:underline">
                     +91 8506070721
                   </a>
                 </div>
-                <span className="text-sm text-[#033097] font-medium">
-                  Page ID: {pageId} | Last Updated {lastUpdated}
-                </span>
               </div>
 
               {/* Dynamic Content */}
@@ -65,17 +62,6 @@ export default function AboutLayout({
             <div className="w-full lg:w-96 xl:w-[400px] flex-shrink-0">
               <div className="lg:sticky lg:top-24">
                 <ContactForm certificationType={certificationType} />
-
-                {/* Image below contact form for About pages only */}
-                {!certificationType && (
-                  <div className="mt-8 rounded-lg overflow-hidden shadow-lg">
-                    <img
-                      src="/placeholder.svg?height=300&width=400"
-                      alt="MM Solutions Team"
-                      className="w-full h-auto"
-                    />
-                  </div>
-                )}
               </div>
             </div>
           </div>
