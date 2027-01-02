@@ -3,9 +3,23 @@ import Link from "next/link"
 import AboutLayout from "@/components/about-layout"
 
 export const metadata: Metadata = {
-  title: "CMMI Level 3 (Defined) Appraisal Consulting - MM Solutions",
+  title: "CMMI Level 3 Cost & Appraisal in India | MM Solutions",
   description:
     "Prepare for your CMMI V3.0 Level 3 (Defined) Benchmark Appraisal with structured gap analysis, process standardization, and readiness consulting from MM Solutions.",
+  openGraph: {
+    title: "CMMI Level 3 Cost & Appraisal in India | MM Solutions",
+    description:
+      "Prepare for your CMMI V3.0 Level 3 (Defined) Benchmark Appraisal with structured gap analysis, process standardization, and readiness consulting from MM Solutions.",
+    url: "/cmmi/level-3",
+    siteName: "MM Solutions",
+    type: "website",
+  },
+  twitter: {
+    card: "summary",
+    title: "CMMI Level 3 Cost & Appraisal in India | MM Solutions",
+    description:
+      "Prepare for your CMMI V3.0 Level 3 (Defined) Benchmark Appraisal with structured gap analysis, process standardization, and readiness consulting from MM Solutions.",
+  },
 }
 
 export default function CmmiLevel3Page() {
@@ -133,10 +147,64 @@ export default function CmmiLevel3Page() {
           </li>
         </ol>
 
+        <h3
+          id="level-3-vs-level-5"
+          className="text-xl font-semibold tracking-tight text-[#033097] border-t border-gray-200 pt-8 mt-12 mb-3 scroll-mt-24"
+        >
+          Level 3 vs Level 5 at a Glance
+        </h3>
+        <div className="overflow-x-auto rounded-lg border border-gray-200 mb-4 not-prose">
+          <table className="w-full text-left text-sm text-gray-700 border-collapse">
+            <thead className="bg-blue-50 text-[#033097]">
+              <tr>
+                <th scope="col" className="px-4 py-3 font-semibold border-b border-gray-200">Aspect</th>
+                <th scope="col" className="px-4 py-3 font-semibold border-b border-gray-200">Level 3 (Defined)</th>
+                <th scope="col" className="px-4 py-3 font-semibold border-b border-gray-200">Level 5 (Optimizing)</th>
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-gray-200 bg-white">
+              <tr>
+                <th scope="row" className="px-4 py-3 font-medium text-gray-900">Core focus</th>
+                <td className="px-4 py-3">Standardized, tailored org-wide processes</td>
+                <td className="px-4 py-3">Quantitative control &amp; continuous innovation</td>
+              </tr>
+              <tr>
+                <th scope="row" className="px-4 py-3 font-medium text-gray-900">Use of metrics</th>
+                <td className="px-4 py-3">Project tracking &amp; baseline reporting</td>
+                <td className="px-4 py-3">Statistical models &amp; causal analysis</td>
+              </tr>
+              <tr>
+                <th scope="row" className="px-4 py-3 font-medium text-gray-900">Typical fit</th>
+                <td className="px-4 py-3">Growing IT firms, PSU &amp; enterprise tenders</td>
+                <td className="px-4 py-3">Mature Tier-1 IT, engineering &amp; BPO providers</td>
+              </tr>
+              <tr>
+                <th scope="row" className="px-4 py-3 font-medium text-gray-900">Validity</th>
+                <td className="px-4 py-3">3 years (Benchmark Appraisal)</td>
+                <td className="px-4 py-3">3 years (Benchmark Appraisal)</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
         <h3 className="text-xl font-semibold tracking-tight text-[#033097] border-t border-gray-200 pt-8 mt-12 mb-3">
           Common Questions
         </h3>
         <div className="space-y-4">
+          <div>
+            <h4 className="text-base font-semibold text-gray-900 mb-1">
+              What is the CMMI Level 3 certification cost in India?
+            </h4>
+            <p className="text-gray-700 leading-relaxed mb-4">
+              There is no single fixed price — total cost depends on organizational unit size, number of sampled
+              projects, selected V3.0 domains, current process maturity, consulting scope, and formal Benchmark
+              Appraisal / Lead Appraiser fees.{" "}
+              <Link href="/enquire" className="text-[#033097] font-medium hover:underline">
+                Contact us
+              </Link>{" "}
+              with your team size and target domains for a tailored quote.
+            </p>
+          </div>
           <div>
             <h4 className="text-base font-semibold text-gray-900 mb-1">
               Do we need to complete Level 2 before going for Level 3?
@@ -158,6 +226,20 @@ export default function CmmiLevel3Page() {
               is a broad quality management standard applicable to any industry. CMMI Level 3 goes much deeper into
               software, engineering, and service-delivery execution practices, metrics, and peer verification — and
               both frameworks complement each other cleanly.
+            </p>
+          </div>
+          <div>
+            <h4 className="text-base font-semibold text-gray-900 mb-1">
+              CMMI Level 3 vs Level 5: what is the difference?
+            </h4>
+            <p className="text-gray-700 leading-relaxed mb-4">
+              Level 3 ensures standardized, repeatable processes across the organization, whereas Level 5 adds
+              statistical performance management, predictive baselines, causal analysis, and data-driven continuous
+              improvement. See the{" "}
+              <Link href="#level-3-vs-level-5" className="text-[#033097] font-medium hover:underline">
+                comparison table above
+              </Link>{" "}
+              for a quick summary.
             </p>
           </div>
           <div>

@@ -1,4 +1,5 @@
 import type { Metadata } from "next"
+import Link from "next/link"
 import AboutLayout from "@/components/about-layout"
 
 export const metadata: Metadata = {
@@ -95,6 +96,22 @@ export default function ISO27001Page() {
           ISO/IEC 27001 is widely adopted by SaaS and IT companies, fintech and financial services firms, healthcare
           providers, cloud and data-center operators, BPOs/KPOs, e-commerce platforms, legal and consulting firms,
           edtech organizations, and any business handling sensitive client or personal data.
+        </p>
+        <p className="text-gray-700 leading-relaxed mb-4">
+          Software and IT service organizations pairing security governance with delivery maturity often implement
+          ISO/IEC 27001 alongside{" "}
+          <Link href="/cmmi" className="text-[#033097] font-medium hover:underline">
+            CMMI V3.0
+          </Link>{" "}
+          (
+          <Link href="/cmmi/level-3" className="text-[#033097] font-medium hover:underline">
+            Level 3
+          </Link>{" "}
+          or{" "}
+          <Link href="/cmmi/level-5" className="text-[#033097] font-medium hover:underline">
+            Level 5
+          </Link>
+          ).
         </p>
 
         <h3 className="text-xl font-semibold tracking-tight text-[#033097] border-t border-gray-200 pt-8 mt-12 mb-3">Key Documentation Typically Required</h3>

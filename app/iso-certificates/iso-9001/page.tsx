@@ -1,4 +1,5 @@
 import type { Metadata } from "next"
+import Link from "next/link"
 import AboutLayout from "@/components/about-layout"
 
 export const metadata: Metadata = {
@@ -126,6 +127,21 @@ export default function ISO9001Page() {
           multi-site enterprises across nearly every sector. Common adopters include manufacturing plants, engineering
           and construction firms, IT and software companies, healthcare facilities, educational institutions, logistics
           operators, traders, wholesalers, and professional service providers.
+        </p>
+        <p className="text-gray-700 leading-relaxed mb-4">
+          IT and engineering teams looking to go further often pair ISO 9001 with{" "}
+          <Link href="/cmmi" className="text-[#033097] font-medium hover:underline">
+            CMMI V3.0
+          </Link>{" "}
+          (
+          <Link href="/cmmi/level-3" className="text-[#033097] font-medium hover:underline">
+            Level 3
+          </Link>{" "}
+          or{" "}
+          <Link href="/cmmi/level-5" className="text-[#033097] font-medium hover:underline">
+            Level 5
+          </Link>
+          ) to strengthen delivery execution and maturity benchmarking.
         </p>
 
         <h3 className="text-xl font-semibold tracking-tight text-[#033097] border-t border-gray-200 pt-8 mt-12 mb-3">Documentation Typically Required</h3>

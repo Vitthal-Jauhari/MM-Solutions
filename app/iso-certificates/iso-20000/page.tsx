@@ -1,4 +1,5 @@
 import type { Metadata } from "next"
+import Link from "next/link"
 import AboutLayout from "@/components/about-layout"
 
 export const metadata: Metadata = {
@@ -74,6 +75,21 @@ export default function ISO20000Page() {
           ISO/IEC 20000-1 is well suited for managed IT service providers (MSPs), cloud and hosting companies, software
           support teams, BPO/KPO centers, data centers, telecom operators, system integrators, and large internal IT
           departments supporting critical business operations.
+        </p>
+        <p className="text-gray-700 leading-relaxed mb-4">
+          Service providers looking for maturity benchmarking alongside ISO/IEC 20000-1 frequently pair it with{" "}
+          <Link href="/cmmi" className="text-[#033097] font-medium hover:underline">
+            CMMI V3.0
+          </Link>{" "}
+          — especially{" "}
+          <Link href="/cmmi/services" className="text-[#033097] font-medium hover:underline">
+            CMMI-SVC
+          </Link>{" "}
+          at{" "}
+          <Link href="/cmmi/level-3" className="text-[#033097] font-medium hover:underline">
+            Level 3
+          </Link>
+          .
         </p>
 
         <h3 className="text-xl font-semibold tracking-tight text-[#033097] border-t border-gray-200 pt-8 mt-12 mb-3">Documentation Typically Required</h3>

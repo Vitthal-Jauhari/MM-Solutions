@@ -3,9 +3,23 @@ import Link from "next/link"
 import AboutLayout from "@/components/about-layout"
 
 export const metadata: Metadata = {
-  title: "CMMI for Services (CMMI-SVC) Consulting - MM Solutions",
+  title: "CMMI-SVC IT Services Consulting | MM Solutions",
   description:
     "CMMI V3.0 Services (SVC) consulting for managed IT, MSP, BPO/KPO, support, and cloud-operations teams. Strengthen SLA reliability, continuity, and delivery maturity.",
+  openGraph: {
+    title: "CMMI-SVC IT Services Consulting | MM Solutions",
+    description:
+      "CMMI V3.0 Services (SVC) consulting for managed IT, MSP, BPO/KPO, support, and cloud-operations teams. Strengthen SLA reliability, continuity, and delivery maturity.",
+    url: "/cmmi/services",
+    siteName: "MM Solutions",
+    type: "website",
+  },
+  twitter: {
+    card: "summary",
+    title: "CMMI-SVC IT Services Consulting | MM Solutions",
+    description:
+      "CMMI V3.0 Services (SVC) consulting for managed IT, MSP, BPO/KPO, support, and cloud-operations teams. Strengthen SLA reliability, continuity, and delivery maturity.",
+  },
 }
 
 export default function CmmiServicesPage() {

@@ -3,9 +3,23 @@ import Link from "next/link"
 import AboutLayout from "@/components/about-layout"
 
 export const metadata: Metadata = {
-  title: "CMMI V3.0 Consulting & Appraisal Readiness - MM Solutions",
+  title: "CMMI V3.0 Consultants & Appraisal India | MM Solutions",
   description:
     "Comprehensive CMMI V3.0 consulting, gap analysis, and appraisal readiness for Maturity Levels 1–5 across Development, Services, and all eight V3.0 domains.",
+  openGraph: {
+    title: "CMMI V3.0 Consultants & Appraisal India | MM Solutions",
+    description:
+      "Comprehensive CMMI V3.0 consulting, gap analysis, and appraisal readiness for Maturity Levels 1–5 across Development, Services, and all eight V3.0 domains.",
+    url: "/cmmi",
+    siteName: "MM Solutions",
+    type: "website",
+  },
+  twitter: {
+    card: "summary",
+    title: "CMMI V3.0 Consultants & Appraisal India | MM Solutions",
+    description:
+      "Comprehensive CMMI V3.0 consulting, gap analysis, and appraisal readiness for Maturity Levels 1–5 across Development, Services, and all eight V3.0 domains.",
+  },
 }
 
 const maturityLevels = [
@@ -48,8 +62,8 @@ const domains = [
     summary: "Delivering, managing, and improving IT, managed, and business services.",
   },
   {
-    code: "SUP",
-    name: "Supplier Management",
+    code: "SPM",
+    name: "Suppliers",
     summary: "Evaluating, selecting, and overseeing external vendors, subcontractors, and partners.",
   },
   {
@@ -63,18 +77,18 @@ const domains = [
     summary: "Integrating safety engineering and hazard control for safety-critical environments.",
   },
   {
-    code: "DM",
-    name: "Data Management",
+    code: "DATA",
+    name: "Data",
     summary: "Governing data quality, architecture, and lifecycle practices to support decisions.",
   },
   {
-    code: "PM",
-    name: "People Management",
+    code: "PPL",
+    name: "People",
     summary: "Aligning workforce capability, training, and team empowerment with business goals.",
   },
   {
-    code: "VW",
-    name: "Virtual Work",
+    code: "VRT",
+    name: "Virtual",
     summary: "Enabling consistent collaboration, governance, and delivery for remote and hybrid teams.",
   },
 ]
@@ -98,8 +112,9 @@ export default function CmmiOverviewPage() {
           While buyers often search for &ldquo;CMMI certification,&rdquo; organizations formally earn a{" "}
           <strong className="font-semibold text-gray-900">Maturity Level Rating</strong> (or Capability Level Rating)
           through an official <strong className="font-semibold text-gray-900">Benchmark Appraisal</strong> led by an
-          ISACA-authorized Lead Appraiser. MM Solutions provides hands-on consulting, gap analysis, process design,
-          and readiness support — coordinating formal appraisals with independent authorized Lead Appraisers.
+          ISACA-authorized Lead Appraiser. As CMMI consultants in India, MM Solutions provides hands-on consulting,
+          gap analysis, process design, and readiness support — coordinating formal appraisals with independent
+          authorized Lead Appraisers.
         </p>
 
         <h3 className="text-xl font-semibold tracking-tight text-[#033097] border-t border-gray-200 pt-8 mt-12 mb-3">
@@ -147,8 +162,7 @@ export default function CmmiOverviewPage() {
         </h3>
         <p className="text-gray-700 leading-relaxed mb-4">
           CMMI V3.0 organizes best practices into eight modular domains so organizations can tailor scope to their
-          actual delivery model — including newly added V3.0 domains for Data Management, People Management, and
-          Virtual Work:
+          actual delivery model — including newly added V3.0 domains for Data, People, and Virtual:
         </p>
         <ul className="list-disc pl-5 space-y-4 mb-4 text-gray-700 leading-relaxed marker:text-gray-400">
           {domains.map((domain) => (
@@ -230,6 +244,26 @@ export default function CmmiOverviewPage() {
           Common Questions
         </h3>
         <div className="space-y-4">
+          <div>
+            <h4 className="text-base font-semibold text-gray-900 mb-1">
+              What is the full form of CMMI?
+            </h4>
+            <p className="text-gray-700 leading-relaxed mb-4">
+              CMMI stands for <strong className="font-semibold text-gray-900">Capability Maturity Model Integration</strong>,
+              a global process improvement and maturity benchmarking framework stewarded by ISACA (CMMI Institute).
+            </p>
+          </div>
+          <div>
+            <h4 className="text-base font-semibold text-gray-900 mb-1">
+              How can I verify a CMMI certification?
+            </h4>
+            <p className="text-gray-700 leading-relaxed mb-4">
+              Official Benchmark Appraisal results can be verified through ISACA&apos;s / CMMI Institute&apos;s{" "}
+              <strong className="font-semibold text-gray-900">Published Appraisal Results System (PARS)</strong>{" "}
+              directory. Only published ratings within their 3-year validity window appear in PARS; internal
+              Evaluation Appraisals are not publicly listed.
+            </p>
+          </div>
           <div>
             <h4 className="text-base font-semibold text-gray-900 mb-1">
               Is CMMI a certification like ISO 9001?

@@ -3,9 +3,23 @@ import Link from "next/link"
 import AboutLayout from "@/components/about-layout"
 
 export const metadata: Metadata = {
-  title: "CMMI Level 5 (Optimizing) Appraisal Consulting - MM Solutions",
+  title: "CMMI Level 5 Appraisal Consulting | MM Solutions",
   description:
     "Advance to CMMI V3.0 Level 5 (Optimizing) with quantitative process management, statistical baselines, causal analysis, and Benchmark Appraisal readiness support.",
+  openGraph: {
+    title: "CMMI Level 5 Appraisal Consulting | MM Solutions",
+    description:
+      "Advance to CMMI V3.0 Level 5 (Optimizing) with quantitative process management, statistical baselines, causal analysis, and Benchmark Appraisal readiness support.",
+    url: "/cmmi/level-5",
+    siteName: "MM Solutions",
+    type: "website",
+  },
+  twitter: {
+    card: "summary",
+    title: "CMMI Level 5 Appraisal Consulting | MM Solutions",
+    description:
+      "Advance to CMMI V3.0 Level 5 (Optimizing) with quantitative process management, statistical baselines, causal analysis, and Benchmark Appraisal readiness support.",
+  },
 }
 
 export default function CmmiLevel5Page() {
@@ -59,6 +73,13 @@ export default function CmmiLevel5Page() {
             baselines, and rolled out broadly when proven effective.
           </li>
         </ul>
+        <p className="text-gray-700 leading-relaxed mb-4">
+          For a side-by-side summary, view the{" "}
+          <Link href="/cmmi/level-3#level-3-vs-level-5" className="text-[#033097] font-medium hover:underline">
+            Level 3 vs Level 5 comparison table
+          </Link>
+          .
+        </p>
 
         <h3 className="text-xl font-semibold tracking-tight text-[#033097] border-t border-gray-200 pt-8 mt-12 mb-3">
           Key Business Benefits

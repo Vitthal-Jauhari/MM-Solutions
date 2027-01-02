@@ -3,9 +3,23 @@ import Link from "next/link"
 import AboutLayout from "@/components/about-layout"
 
 export const metadata: Metadata = {
-  title: "CMMI for Development (CMMI-DEV) Consulting - MM Solutions",
+  title: "CMMI-DEV Software Engineering Consulting | MM Solutions",
   description:
     "CMMI V3.0 Development (DEV) consulting for software, product, and systems engineering teams. Compatible with Agile, Scrum, and DevSecOps workflows.",
+  openGraph: {
+    title: "CMMI-DEV Software Engineering Consulting | MM Solutions",
+    description:
+      "CMMI V3.0 Development (DEV) consulting for software, product, and systems engineering teams. Compatible with Agile, Scrum, and DevSecOps workflows.",
+    url: "/cmmi/development",
+    siteName: "MM Solutions",
+    type: "website",
+  },
+  twitter: {
+    card: "summary",
+    title: "CMMI-DEV Software Engineering Consulting | MM Solutions",
+    description:
+      "CMMI V3.0 Development (DEV) consulting for software, product, and systems engineering teams. Compatible with Agile, Scrum, and DevSecOps workflows.",
+  },
 }
 
 export default function CmmiDevelopmentPage() {
@@ -100,7 +114,7 @@ export default function CmmiDevelopmentPage() {
             ISO/IEC 27001
           </Link>{" "}
           for information security controls. In CMMI V3.0, you can also extend the same appraisal scope to include
-          Security (SEC), Supplier Management (SUP), Data Management (DM), or{" "}
+          Security (SEC), Suppliers (SPM), Data (DATA), or{" "}
           <Link href="/cmmi/services" className="text-[#033097] font-medium hover:underline">
             Services (SVC)
           </Link>
