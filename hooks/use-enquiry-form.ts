@@ -3,6 +3,12 @@
 import { useState, type FormEvent } from "react"
 import type { EnquirySource } from "@/lib/enquiry-schema"
 
+declare global {
+  interface Window {
+    dataLayer?: unknown[]
+  }
+}
+
 interface Options {
   /** How long the success message stays up. */
   successMs?: number
@@ -39,6 +45,8 @@ export function useEnquiryForm(source: EnquirySource, { successMs = 5000, onDone
         const body = await res.json().catch(() => null)
         throw new Error(body?.error)
       }
+      window.dataLayer = window.dataLayer || []
+      window.dataLayer.push({ event: "enquiry_submitted" })
       setIsSuccess(true)
       setTimeout(() => {
         onDone?.()
