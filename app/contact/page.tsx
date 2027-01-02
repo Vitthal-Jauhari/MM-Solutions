@@ -6,7 +6,8 @@ import ContactPageForm from "@/components/contact-page-form"
 
 export const metadata: Metadata = {
   title: "Contact Us - MM Solutions",
-  description: "Get in touch with MM Solutions for all your ISO certification needs. We're here to help!",
+  description:
+    "Get in touch with MM Solutions for CMMI V3.0 appraisal consulting and ISO certification support in New Delhi and worldwide.",
 }
 
 export default function ContactPage() {
@@ -19,7 +20,7 @@ export default function ContactPage() {
         <div className="container mx-auto px-4">
           <div className="text-center">
             <h1 className="text-4xl md:text-5xl font-bold tracking-tight text-white mb-4">Contact Us</h1>
-            <p className="text-xl text-blue-100">Get in touch with our certification experts</p>
+            <p className="text-xl text-blue-100">Get in touch with our CMMI &amp; ISO experts</p>
           </div>
         </div>
       </section>

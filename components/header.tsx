@@ -32,59 +32,48 @@ export default function Header() {
               </Link>
             </div>
 
-            <nav className="hidden lg:flex items-center space-x-6 xl:space-x-8 whitespace-nowrap">
+            <nav className="hidden lg:flex items-center space-x-4 xl:space-x-7 whitespace-nowrap">
               <Link href="/" className="text-sm text-gray-700 hover:text-[#033097] font-medium">
                 HOME
               </Link>
 
               <DropdownMenu>
                 <DropdownMenuTrigger
-                  className="text-gray-700 hover:text-[#033097] font-medium flex items-center gap-1"
+                  className="text-sm text-gray-700 hover:text-[#033097] font-medium flex items-center gap-1"
                   asChild
                 >
                   <Button
                     variant="ghost"
-                    className="p-0 h-auto text-gray-700 hover:text-[#033097] hover:bg-transparent font-medium justify-start"
+                    className="p-0 h-auto text-sm text-gray-700 hover:text-[#033097] hover:bg-transparent font-medium justify-start"
                   >
-                    ABOUT US
+                    CMMI
                     <ChevronDown className="h-4 w-4" />
                   </Button>
                 </DropdownMenuTrigger>
-                <DropdownMenuContent className="w-56">
+                <DropdownMenuContent className="w-60">
                   <DropdownMenuItem className="p-0">
-                    <Link href="/about/corporate-profile" className="w-full h-full px-2 py-1.5 block hover:bg-gray-50">
-                      Corporate Profile
+                    <Link href="/cmmi" className="w-full h-full px-2 py-1.5 block hover:bg-gray-50">
+                      CMMI V3.0 Overview
                     </Link>
                   </DropdownMenuItem>
                   <DropdownMenuItem className="p-0">
-                    <Link href="/about/accreditations" className="w-full h-full px-2 py-1.5 block hover:bg-gray-50">
-                      Accreditations
+                    <Link href="/cmmi/level-3" className="w-full h-full px-2 py-1.5 block hover:bg-gray-50">
+                      CMMI Level 3 (Defined)
                     </Link>
                   </DropdownMenuItem>
                   <DropdownMenuItem className="p-0">
-                    <Link
-                      href="/about/why-mm-solutions"
-                      className="w-full h-full px-2 py-1.5 block hover:bg-gray-50"
-                    >
-                      Why MM Solutions
+                    <Link href="/cmmi/level-5" className="w-full h-full px-2 py-1.5 block hover:bg-gray-50">
+                      CMMI Level 5 (Optimizing)
                     </Link>
                   </DropdownMenuItem>
                   <DropdownMenuItem className="p-0">
-                    <Link href="/about/policy" className="w-full h-full px-2 py-1.5 block hover:bg-gray-50">
-                      Policy
+                    <Link href="/cmmi/development" className="w-full h-full px-2 py-1.5 block hover:bg-gray-50">
+                      CMMI for Development (DEV)
                     </Link>
                   </DropdownMenuItem>
                   <DropdownMenuItem className="p-0">
-                    <Link href="/about/training" className="w-full h-full px-2 py-1.5 block hover:bg-gray-50">
-                      Training
-                    </Link>
-                  </DropdownMenuItem>
-                  <DropdownMenuItem className="p-0">
-                    <Link
-                      href="/about/certifications-methodology"
-                      className="w-full h-full px-2 py-1.5 block hover:bg-gray-50"
-                    >
-                      Certifications Methodology
+                    <Link href="/cmmi/services" className="w-full h-full px-2 py-1.5 block hover:bg-gray-50">
+                      CMMI for Services (SVC)
                     </Link>
                   </DropdownMenuItem>
                 </DropdownMenuContent>
@@ -92,12 +81,12 @@ export default function Header() {
 
               <DropdownMenu>
                 <DropdownMenuTrigger
-                  className="text-gray-700 hover:text-[#033097] font-medium flex items-center gap-1"
+                  className="text-sm text-gray-700 hover:text-[#033097] font-medium flex items-center gap-1"
                   asChild
                 >
                   <Button
                     variant="ghost"
-                    className="p-0 h-auto text-gray-700 hover:text-[#033097] hover:bg-transparent font-medium justify-start"
+                    className="p-0 h-auto text-sm text-gray-700 hover:text-[#033097] hover:bg-transparent font-medium justify-start"
                   >
                     ISO CERTIFICATES
                     <ChevronDown className="h-4 w-4" />
@@ -181,12 +170,12 @@ export default function Header() {
 
               <DropdownMenu>
                 <DropdownMenuTrigger
-                  className="text-gray-700 hover:text-[#033097] font-medium flex items-center gap-1"
+                  className="text-sm text-gray-700 hover:text-[#033097] font-medium flex items-center gap-1"
                   asChild
                 >
                   <Button
                     variant="ghost"
-                    className="p-0 h-auto text-gray-700 hover:text-[#033097] hover:bg-transparent font-medium justify-start"
+                    className="p-0 h-auto text-sm text-gray-700 hover:text-[#033097] hover:bg-transparent font-medium justify-start"
                   >
                     OTHER CERTIFICATES
                     <ChevronDown className="h-4 w-4" />
@@ -222,6 +211,59 @@ export default function Header() {
                       className="w-full h-full px-2 py-1.5 block hover:bg-gray-50"
                     >
                       SA 8000 Certification
+                    </Link>
+                  </DropdownMenuItem>
+                </DropdownMenuContent>
+              </DropdownMenu>
+
+              <DropdownMenu>
+                <DropdownMenuTrigger
+                  className="text-sm text-gray-700 hover:text-[#033097] font-medium flex items-center gap-1"
+                  asChild
+                >
+                  <Button
+                    variant="ghost"
+                    className="p-0 h-auto text-sm text-gray-700 hover:text-[#033097] hover:bg-transparent font-medium justify-start"
+                  >
+                    ABOUT US
+                    <ChevronDown className="h-4 w-4" />
+                  </Button>
+                </DropdownMenuTrigger>
+                <DropdownMenuContent className="w-56">
+                  <DropdownMenuItem className="p-0">
+                    <Link href="/about/corporate-profile" className="w-full h-full px-2 py-1.5 block hover:bg-gray-50">
+                      Corporate Profile
+                    </Link>
+                  </DropdownMenuItem>
+                  <DropdownMenuItem className="p-0">
+                    <Link href="/about/accreditations" className="w-full h-full px-2 py-1.5 block hover:bg-gray-50">
+                      Accreditations
+                    </Link>
+                  </DropdownMenuItem>
+                  <DropdownMenuItem className="p-0">
+                    <Link
+                      href="/about/why-mm-solutions"
+                      className="w-full h-full px-2 py-1.5 block hover:bg-gray-50"
+                    >
+                      Why MM Solutions
+                    </Link>
+                  </DropdownMenuItem>
+                  <DropdownMenuItem className="p-0">
+                    <Link href="/about/policy" className="w-full h-full px-2 py-1.5 block hover:bg-gray-50">
+                      Policy
+                    </Link>
+                  </DropdownMenuItem>
+                  <DropdownMenuItem className="p-0">
+                    <Link href="/about/training" className="w-full h-full px-2 py-1.5 block hover:bg-gray-50">
+                      Training
+                    </Link>
+                  </DropdownMenuItem>
+                  <DropdownMenuItem className="p-0">
+                    <Link
+                      href="/about/certifications-methodology"
+                      className="w-full h-full px-2 py-1.5 block hover:bg-gray-50"
+                    >
+                      Certifications Methodology
                     </Link>
                   </DropdownMenuItem>
                 </DropdownMenuContent>

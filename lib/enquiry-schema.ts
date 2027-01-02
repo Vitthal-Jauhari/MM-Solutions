@@ -4,6 +4,11 @@ export const enquirySources = ["home", "footer", "popup", "contact", "enquire"] 
 export type EnquirySource = (typeof enquirySources)[number]
 
 export const certificationOptions = [
+  { value: "cmmi-level-3", label: "CMMI Level 3 - Defined (Appraisal)" },
+  { value: "cmmi-level-5", label: "CMMI Level 5 - Optimizing (Appraisal)" },
+  { value: "cmmi-dev", label: "CMMI for Development (CMMI-DEV)" },
+  { value: "cmmi-svc", label: "CMMI for Services (CMMI-SVC)" },
+  { value: "cmmi-other", label: "CMMI - Other Levels / Domains" },
   { value: "iso-9001", label: "ISO 9001 - Quality Management" },
   { value: "iso-14001", label: "ISO 14001 - Environmental Management" },
   { value: "iso-22000", label: "ISO 22000 - Food Safety Management" },

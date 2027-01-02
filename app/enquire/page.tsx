@@ -7,7 +7,8 @@ import { Phone } from "lucide-react" // Import Phone component
 
 export const metadata: Metadata = {
   title: "Enquire Now - MM Solutions",
-  description: "Request a quote for ISO certification services from MM Solutions. Fast and professional service.",
+  description:
+    "Request a quote for CMMI V3.0 appraisal readiness (Level 3, Level 5, DEV & SVC) or ISO certification services from MM Solutions.",
 }
 
 export default function EnquirePage() {
@@ -20,7 +21,9 @@ export default function EnquirePage() {
         <div className="container mx-auto px-4">
           <div className="text-center">
             <h1 className="text-4xl md:text-5xl font-bold tracking-tight text-white mb-4">Enquire Now</h1>
-            <p className="text-xl text-blue-100">Get a personalized quote for your certification needs</p>
+            <p className="text-xl text-blue-100">
+              Get a personalized roadmap and quote for CMMI appraisal readiness or ISO certification
+            </p>
           </div>
         </div>
       </section>
@@ -34,8 +37,8 @@ export default function EnquirePage() {
               <div className="mb-8">
                 <h2 className="text-2xl font-bold text-[#033097] mb-2">Request a Quote</h2>
                 <p className="text-gray-600">
-                  Fill out the form below and our team will provide you with a customized quote for your certification
-                  needs.
+                  Fill out the form below and our team will provide you with a customized quote for your CMMI or ISO
+                  requirements.
                 </p>
               </div>
 
@@ -51,10 +54,10 @@ export default function EnquirePage() {
                   <div className="flex items-start space-x-3">
                     <CheckCircle className="h-6 w-6 text-green-500 flex-shrink-0 mt-0.5" />
                     <div>
-                      <h3 className="font-semibold text-gray-800">Expert Consultation</h3>
+                      <h3 className="font-semibold text-gray-800">CMMI &amp; ISO Expertise</h3>
                       <p className="text-gray-600">
-                        Our team of experienced consultants provides personalized guidance throughout the certification
-                        process.
+                        Experienced consultants guiding organizations through CMMI V3.0 appraisal readiness as well as
+                        ISO management systems.
                       </p>
                     </div>
                   </div>
@@ -64,7 +67,8 @@ export default function EnquirePage() {
                     <div>
                       <h3 className="font-semibold text-gray-800">Competitive Pricing</h3>
                       <p className="text-gray-600">
-                        We offer cost-effective certification solutions without compromising on quality or service.
+                        Cost-effective consulting and readiness support tailored to your team size, scope, and target
+                        level.
                       </p>
                     </div>
                   </div>
@@ -72,9 +76,10 @@ export default function EnquirePage() {
                   <div className="flex items-start space-x-3">
                     <CheckCircle className="h-6 w-6 text-green-500 flex-shrink-0 mt-0.5" />
                     <div>
-                      <h3 className="font-semibold text-gray-800">Quick Turnaround</h3>
+                      <h3 className="font-semibold text-gray-800">Structured Roadmap</h3>
                       <p className="text-gray-600">
-                        Efficient certification process with minimal disruption to your business operations.
+                        Practical gap analysis and implementation milestones with minimal disruption to active
+                        delivery teams.
                       </p>
                     </div>
                   </div>
@@ -82,9 +87,10 @@ export default function EnquirePage() {
                   <div className="flex items-start space-x-3">
                     <CheckCircle className="h-6 w-6 text-green-500 flex-shrink-0 mt-0.5" />
                     <div>
-                      <h3 className="font-semibold text-gray-800">Comprehensive Support</h3>
+                      <h3 className="font-semibold text-gray-800">End-to-End Readiness Support</h3>
                       <p className="text-gray-600">
-                        End-to-end assistance from initial consultation to successful certification.
+                        Hands-on guidance from scoping and documentation through mock reviews and formal appraisal or
+                        audit preparation.
                       </p>
                     </div>
                   </div>
@@ -92,9 +98,10 @@ export default function EnquirePage() {
                   <div className="flex items-start space-x-3">
                     <CheckCircle className="h-6 w-6 text-green-500 flex-shrink-0 mt-0.5" />
                     <div>
-                      <h3 className="font-semibold text-gray-800">Post-Certification Services</h3>
+                      <h3 className="font-semibold text-gray-800">Sustainment &amp; Ongoing Support</h3>
                       <p className="text-gray-600">
-                        Ongoing support for maintaining compliance and handling surveillance audits.
+                        Continued guidance for maintaining process maturity across CMMI sustainment cycles and annual
+                        ISO surveillance audits.
                       </p>
                     </div>
                   </div>

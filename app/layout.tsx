@@ -8,8 +8,9 @@ const inter = Inter({ subsets: ["latin"] })
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://www.mmsolutions.co.in"),
-  title: "ISO Certification Services in New Delhi || MM Solutions",
-  description: "MM Solutions offers ISO certification services including ISO 9001, ISO 14001 and ISO 45001. Contact our team in New Delhi.",
+  title: "CMMI V3.0 Consulting & ISO Certification Services || MM Solutions",
+  description:
+    "MM Solutions offers CMMI V3.0 appraisal consulting (Level 3, Level 5, DEV & SVC) and ISO certification services in New Delhi, India, and worldwide.",
   alternates: { canonical: "./" },
 }
 

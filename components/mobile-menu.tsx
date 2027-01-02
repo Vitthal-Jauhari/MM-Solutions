@@ -40,6 +40,47 @@ export default function MobileMenu() {
             </Link>
 
             <Accordion type="single" collapsible className="w-full">
+              <AccordionItem value="cmmi">
+                <AccordionTrigger className="text-gray-700 hover:text-[#033097] font-medium">CMMI</AccordionTrigger>
+                <AccordionContent className="space-y-2 pl-4">
+                  <Link
+                    href="/cmmi"
+                    className="block py-2 text-gray-600 hover:text-[#033097]"
+                    onClick={closeMenu}
+                  >
+                    CMMI V3.0 Overview
+                  </Link>
+                  <Link
+                    href="/cmmi/level-3"
+                    className="block py-2 text-gray-600 hover:text-[#033097]"
+                    onClick={closeMenu}
+                  >
+                    CMMI Level 3 (Defined)
+                  </Link>
+                  <Link
+                    href="/cmmi/level-5"
+                    className="block py-2 text-gray-600 hover:text-[#033097]"
+                    onClick={closeMenu}
+                  >
+                    CMMI Level 5 (Optimizing)
+                  </Link>
+                  <Link
+                    href="/cmmi/development"
+                    className="block py-2 text-gray-600 hover:text-[#033097]"
+                    onClick={closeMenu}
+                  >
+                    CMMI for Development (DEV)
+                  </Link>
+                  <Link
+                    href="/cmmi/services"
+                    className="block py-2 text-gray-600 hover:text-[#033097]"
+                    onClick={closeMenu}
+                  >
+                    CMMI for Services (SVC)
+                  </Link>
+                </AccordionContent>
+              </AccordionItem>
+
               <AccordionItem value="about">
                 <AccordionTrigger className="text-gray-700 hover:text-[#033097] font-medium">ABOUT US</AccordionTrigger>
                 <AccordionContent className="space-y-2 pl-4">

@@ -7,18 +7,18 @@ import Footer from "@/components/footer"
 
 export const metadata: Metadata = {
   openGraph: {
-    title: "ISO Certification Services in New Delhi || MM Solutions",
+    title: "CMMI V3.0 Consulting & ISO Certification Services || MM Solutions",
     description:
-      "MM Solutions offers ISO certification services including ISO 9001, ISO 14001 and ISO 45001. Contact our team in New Delhi.",
+      "MM Solutions offers CMMI V3.0 appraisal readiness (Level 3, Level 5, DEV & SVC) and ISO certification services. Contact our team in New Delhi.",
     url: "/",
     siteName: "MM Solutions",
     type: "website",
   },
   twitter: {
     card: "summary",
-    title: "ISO Certification Services in New Delhi || MM Solutions",
+    title: "CMMI V3.0 Consulting & ISO Certification Services || MM Solutions",
     description:
-      "MM Solutions offers ISO certification services including ISO 9001, ISO 14001 and ISO 45001. Contact our team in New Delhi.",
+      "MM Solutions offers CMMI V3.0 appraisal readiness (Level 3, Level 5, DEV & SVC) and ISO certification services. Contact our team in New Delhi.",
   },
 }
 
@@ -28,7 +28,7 @@ const structuredData = {
   name: "MM Solutions",
   url: "https://www.mmsolutions.co.in",
   description:
-    "New Delhi-based consultancy providing ISO certification guidance, compliance advisory, documentation, implementation, and training services.",
+    "New Delhi-based consultancy specializing in CMMI V3.0 appraisal readiness (Level 3, Level 5, DEV & SVC) alongside ISO certification guidance, compliance advisory, documentation, implementation, and training services.",
   telephone: "+91-9313001773",
   email: "info@mmsolutions.co.in",
   address: {

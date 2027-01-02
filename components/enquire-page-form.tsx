@@ -88,14 +88,14 @@ export default function EnquirePageForm() {
 
       <div className="space-y-1.5">
         <Label htmlFor={`${idPrefix}-certification`} className="text-gray-700">
-          Certification Type <span className="text-red-700" aria-hidden="true">*</span>
+          Service / Certification <span className="text-red-700" aria-hidden="true">*</span>
         </Label>
         <Select name="certification" required disabled={isSubmitting}>
           <SelectTrigger
             id={`${idPrefix}-certification`}
             className="border-gray-300 focus:border-[#033097] focus:ring-[#033097]"
           >
-            <SelectValue placeholder="Select Certification Type" />
+            <SelectValue placeholder="Select Service / Certification" />
           </SelectTrigger>
           <SelectContent>
             {certificationOptions.map((option) => (

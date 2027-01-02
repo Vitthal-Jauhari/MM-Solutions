@@ -1,10 +1,10 @@
 # MM Solutions Website
 
-This repository contains the website I built for MM Solutions, an ISO consultancy firm. The project focuses on presenting services clearly, building trust through company and certification information, and capturing enquiries through structured forms.
+This repository contains the website I built for MM Solutions, a CMMI & ISO consultancy firm. The project focuses on presenting CMMI V3.0 appraisal readiness alongside ISO certification services clearly, building trust through structured guidance, and capturing enquiries through validated forms.
 
 ## Project Highlights
 
-- Service pages for ISO and other certification offerings
+- Service pages for CMMI V3.0 (overview, levels & domains) plus ISO and other certification offerings
 - Company information pages (profile, methodology, policies, etc.)
 - Contact and enquiry flows with validation and CAPTCHA
 - Responsive layout for desktop and mobile
