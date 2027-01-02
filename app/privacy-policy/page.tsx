@@ -7,7 +7,7 @@ export const metadata: Metadata = {
   description: "How MM Solutions collects, uses, shares, and protects the details you share through this website.",
 }
 
-const LAST_UPDATED = "28 December 2026"
+const LAST_UPDATED = "2 January 2027"
 
 export default function PrivacyPolicyPage() {
   return (
@@ -31,6 +31,9 @@ export default function PrivacyPolicyPage() {
             Your IP address when you submit a form (stored in our database to limit repeated submissions and prevent
             spam), plus technical data such as your browser that our service providers may process to run and protect
             the website
+          </li>
+          <li>
+            Cookies and similar identifiers set by Google to measure site visits and ad conversions
           </li>
         </ul>
         <p className="rounded-md border border-blue-200 bg-blue-50 p-4 text-sm text-gray-700">
@@ -60,6 +63,10 @@ export default function PrivacyPolicyPage() {
           <li>Cloudflare Turnstile, which checks that a form is not being sent by a bot</li>
           <li>Resend, which sends us email alerts when you submit an enquiry</li>
           <li>Google Maps, shown on our contact page</li>
+          <li>
+            Google (Tag Manager and Google Ads), which uses cookies for ad conversion tracking when you submit an
+            enquiry
+          </li>
         </ul>
         <p>
           They may process data outside India. We may share your details with a certification body when this is needed
@@ -91,7 +98,7 @@ export default function PrivacyPolicyPage() {
         </h2>
         <p>
           You can ask us to show, correct or delete your information, or to stop contacting you. You can withdraw your
-          consent at any time. Write to{" "}
+          consent at any time. You can also block or delete Google cookies in your browser settings. Write to{" "}
           <a href="mailto:info@mmsolutions.co.in" className="font-medium text-[#033097] hover:underline break-all">
             info@mmsolutions.co.in
           </a>
