@@ -8,7 +8,7 @@ import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigge
 import { ChevronDown } from "lucide-react"
 import EnquireModal from "@/components/enquire-modal"
 import MobileMenu from "@/components/mobile-menu"
-import mmLogo from "@/app/icon.png"
+import mmLogo from "@/public/images/mm-logo.png"
 
 export default function Header() {
   const [isEnquireModalOpen, setIsEnquireModalOpen] = useState(false)

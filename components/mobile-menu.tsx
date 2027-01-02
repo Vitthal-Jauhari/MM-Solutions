@@ -8,7 +8,7 @@ import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from "@/co
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion"
 import { Menu } from "lucide-react"
 import EnquireModal from "@/components/enquire-modal"
-import mmLogo from "@/app/icon.png"
+import mmLogo from "@/public/images/mm-logo.png"
 
 export default function MobileMenu() {
   const [isOpen, setIsOpen] = useState(false)
