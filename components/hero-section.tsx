@@ -6,7 +6,7 @@ export default function HeroSection() {
           <nav className="text-sm text-blue-200 mb-4">
             <span>Home</span>
             <span className="mx-2">•</span>
-            <span>ISO Certification Consultancy</span>
+            <span>CMMI &amp; ISO Consultancy</span>
           </nav>
           <h1 className="text-4xl md:text-5xl font-bold text-white mb-4">MM Solutions</h1>
         </div>

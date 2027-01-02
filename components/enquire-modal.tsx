@@ -44,7 +44,7 @@ export default function EnquireModal({ isOpen, onClose }: EnquireModalProps) {
               </Button>
             </div>
             <p className="text-blue-100 text-sm">
-              {isSuccess ? "We've received your enquiry" : "Get a quick quote for your certification needs"}
+              {isSuccess ? "We've received your enquiry" : "Get a quick quote for CMMI appraisal readiness or ISO certifications"}
             </p>
           </DialogHeader>
         </div>

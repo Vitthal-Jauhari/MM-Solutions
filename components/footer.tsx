@@ -5,12 +5,13 @@ import { Separator } from "@/components/ui/separator"
 import { WHATSAPP_URL, WhatsAppIcon } from "@/components/whatsapp-button"
 
 const certifications = [
+  { label: "CMMI V3.0 Overview", href: "/cmmi" },
+  { label: "CMMI Level 3 (Defined)", href: "/cmmi/level-3" },
+  { label: "CMMI Level 5 (Optimizing)", href: "/cmmi/level-5" },
+  { label: "CMMI-DEV", href: "/cmmi/development" },
+  { label: "CMMI-SVC", href: "/cmmi/services" },
   { label: "ISO 9001:2015", href: "/iso-certificates/iso-9001" },
-  { label: "ISO 14001:2015", href: "/iso-certificates/iso-14001" },
-  { label: "ISO 45001:2018", href: "/iso-certificates/iso-45001" },
-  { label: "ISO 22000:2018", href: "/iso-certificates/iso-22000" },
   { label: "ISO 27001", href: "/iso-certificates/iso-27001" },
-  { label: "ISO 50001", href: "/iso-certificates/iso-50001" },
 ]
 
 const quickLinks = [
@@ -42,10 +43,11 @@ export default function Footer() {
               Have questions?
             </p>
             <h2 id="footer-cta-title" className="text-3xl font-bold leading-tight tracking-tight md:text-4xl">
-              Need help choosing the right ISO certification?
+              Ready for your CMMI appraisal or ISO certification?
             </h2>
             <p className="mt-3 max-w-2xl text-base leading-7 text-blue-100 md:text-lg">
-              Talk to our experts and get a customized quote for your business needs.
+              Talk to our consultants for a tailored roadmap and quote — from CMMI V3.0 Level 3 &amp; Level 5
+              readiness to ISO management systems.
             </p>
           </div>
 
@@ -85,8 +87,8 @@ export default function Footer() {
               </span>
             </Link>
             <p className="mt-5 max-w-xs text-base leading-7 text-slate-300">
-              IAF-accredited, non-IAF, and compliance certification services that help businesses build trust through
-              globally recognized standards.
+              CMMI V3.0 appraisal consulting and ISO certification guidance helping IT, engineering, and enterprise
+              teams build measurable process maturity.
             </p>
             <div className="mt-6">
               <p className="mb-3 text-xs font-semibold uppercase tracking-[0.14em] text-slate-400">Connect with us</p>
@@ -130,7 +132,7 @@ export default function Footer() {
             className="border-t border-white/10 pt-8 sm:border-t-0 sm:pt-0 lg:border-l lg:border-white/10 lg:pl-8 lg:pr-8 lg:pt-0"
           >
             <h2 id="footer-certifications-title" className="mb-5 text-lg font-semibold text-white xl:text-xl">
-              ISO Certifications
+              CMMI &amp; ISO Services
             </h2>
             <ul className="flex flex-col gap-3">
               {certifications.map((certification) => (

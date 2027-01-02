@@ -3,7 +3,8 @@ import type { MetadataRoute } from "next"
 const BASE = "https://www.mmsolutions.co.in"
 
 const paths = [
-    "", "/contact", "/enquire", "/privacy-policy", "/disclaimer", "/about",
+    "", "/cmmi", "/cmmi/level-3", "/cmmi/level-5", "/cmmi/development", "/cmmi/services",
+    "/contact", "/enquire", "/privacy-policy", "/disclaimer", "/about",
     ...["accreditations", "certifications-methodology", "corporate-profile",
         "policy", "training", "why-mm-solutions"].map((p) => `/about/${p}`),
     ...["9001", "14001", "20000", "22000", "27001", "28000", "31000",
